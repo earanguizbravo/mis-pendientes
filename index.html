@@ -15,6 +15,7 @@
       --danger: #ef4444;
       --success: #10b981;
       --warning: #f59e0b;
+      --urgent: #dc2626;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -28,6 +29,7 @@
         --danger: #f87171;
         --success: #34d399;
         --warning: #fbbf24;
+        --urgent: #f87171;
       }
     }
 
@@ -128,6 +130,34 @@
 
     button.add-btn:active { opacity: 0.75; }
 
+    .options-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .urgent-toggle {
+      background: transparent;
+      border: 2px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .urgent-toggle.active {
+      border-color: var(--urgent);
+      background: var(--urgent);
+      color: #fff;
+    }
+
     .category-select,
     .filters {
       display: flex;
@@ -176,6 +206,11 @@
       background-color: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    .filter-btn.urgent-filter.active {
+      background-color: var(--urgent);
+      border-color: var(--urgent);
     }
 
     .stats {
@@ -276,7 +311,13 @@
       background: var(--cat-color);
     }
 
-    .task.old-task::before { background: var(--warning); }
+    /* Prioridades del borde: urgente > antigua > categoría */
+    .task.urgent-task::before { background: var(--urgent); }
+    .task.old-task:not(.urgent-task)::before { background: var(--warning); }
+
+    .task.urgent-task {
+      background: color-mix(in srgb, var(--urgent) 6%, var(--bg-card));
+    }
 
     .task input[type="checkbox"] {
       width: 22px;
@@ -295,9 +336,14 @@
       color: var(--text-primary);
     }
 
+    .task.urgent-task .task-text {
+      font-weight: 600;
+    }
+
     .task.completed .task-text {
       color: var(--text-secondary);
       text-decoration: line-through;
+      font-weight: normal;
     }
 
     .task-meta {
@@ -306,6 +352,15 @@
       gap: 8px;
       margin-top: 6px;
       font-size: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .task-urgent-badge {
+      color: var(--urgent);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .task-category {
@@ -557,6 +612,9 @@
             <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" autocomplete="off" />
             <button class="add-btn" id="addBtn">+</button>
           </div>
+          <div class="options-row">
+            <button class="urgent-toggle" id="urgentToggle">⭐ Urgente</button>
+          </div>
           <div class="category-select" id="categorySelect">
             ${Object.entries(CATEGORIES).map(([key, cat], i) => `
               <button class="category-btn ${i === 0 ? 'active' : ''}"
@@ -576,6 +634,7 @@
 
         <div class="filters">
           <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn urgent-filter" data-filter="urgent">⭐ Urgentes</button>
           <button class="filter-btn" data-filter="pending">Pendientes</button>
           <button class="filter-btn" data-filter="completed">Completados</button>
         </div>
@@ -597,6 +656,7 @@
       let tasks = load();
       let currentFilter = "all";
       let selectedCategory = localStorage.getItem("ultima_categoria") || "trabajo";
+      let isUrgent = false;
       let editingId = null;
       let undoTimer = null;
 
@@ -609,8 +669,15 @@
       const progressFill    = document.getElementById("progressFill");
       const toast           = document.getElementById("toast");
       const backupInfo      = document.getElementById("backupInfo");
+      const urgentToggle    = document.getElementById("urgentToggle");
 
       updateBackupInfo();
+
+      // Toggle urgente
+      urgentToggle.addEventListener("click", () => {
+        isUrgent = !isUrgent;
+        urgentToggle.classList.toggle("active", isUrgent);
+      });
 
       document.querySelectorAll(".category-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.category === selectedCategory);
@@ -643,7 +710,8 @@
         return data.map(t => ({
           ...t,
           category: CATEGORIES[t.category] ? t.category : 'trabajo',
-          createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString()
+          createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString(),
+          urgent: !!t.urgent
         }));
       }
 
@@ -659,9 +727,13 @@
           text,
           completed: false,
           category: selectedCategory,
+          urgent: isUrgent,
           createdAt: new Date().toISOString()
         });
         taskInput.value = "";
+        // Reset urgente después de agregar (opcional: quitar estas 2 líneas si quieres que se mantenga)
+        isUrgent = false;
+        urgentToggle.classList.remove("active");
         save();
         render();
         taskInput.focus();
@@ -672,6 +744,15 @@
         if (!t) return;
         t.completed = !t.completed;
         if (navigator.vibrate) navigator.vibrate(10);
+        save();
+        render();
+      }
+
+      function toggleUrgent(id) {
+        const t = tasks.find(t => t.id === id);
+        if (!t) return;
+        t.urgent = !t.urgent;
+        if (navigator.vibrate) navigator.vibrate(8);
         save();
         render();
       }
@@ -775,7 +856,7 @@
         }
 
         const data = {
-          version: 1,
+          version: 2,
           exportDate: new Date().toISOString(),
           tasks: tasks
         };
@@ -819,7 +900,8 @@
                   tasks = data.tasks.map(t => ({
                     ...t,
                     category: CATEGORIES[t.category] ? t.category : 'trabajo',
-                    createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString()
+                    createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString(),
+                    urgent: !!t.urgent
                   }));
                   save();
                   render();
@@ -869,15 +951,29 @@
         return div.innerHTML;
       }
 
-      function render() {
-        const filtered = tasks.filter(t => {
-          if (currentFilter === "pending")   return !t.completed;
-          if (currentFilter === "completed") return t.completed;
-          return true;
+      // Orden estable: urgentes arriba, luego por fecha descendente
+      function sortTasks(arr) {
+        return [...arr].sort((a, b) => {
+          if (a.urgent && !b.urgent) return -1;
+          if (!a.urgent && b.urgent) return 1;
+          // Mantener orden original (por id descendente = más recientes primero)
+          return b.id - a.id;
         });
+      }
+
+      function render() {
+        // Aplicar filtro
+        let filtered = tasks;
+        if (currentFilter === "pending")   filtered = tasks.filter(t => !t.completed);
+        else if (currentFilter === "completed") filtered = tasks.filter(t => t.completed);
+        else if (currentFilter === "urgent") filtered = tasks.filter(t => t.urgent);
+
+        // Ordenar
+        filtered = sortTasks(filtered);
 
         const completed = tasks.filter(t => t.completed).length;
         const pending = tasks.length - completed;
+        const urgentCount = tasks.filter(t => t.urgent && !t.completed).length;
         const percent = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
 
         pendingCount.textContent   = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
@@ -887,14 +983,14 @@
         progressFill.style.width   = `${percent}%`;
 
         if (!filtered.length) {
-          const msg = currentFilter === "completed"
-            ? "Aún no completas ninguna tarea"
-            : currentFilter === "pending"
-              ? "¡Todo al día! No tienes pendientes 🎉"
-              : "¡Día despejado! Agrega tu primera tarea";
+          let msg, icon = '📋';
+          if (currentFilter === "completed") msg = "Aún no completas ninguna tarea";
+          else if (currentFilter === "pending") { msg = "¡Todo al día! No tienes pendientes"; icon = "🎉"; }
+          else if (currentFilter === "urgent") { msg = "No hay tareas urgentes"; icon = "⭐"; }
+          else msg = "¡Día despejado! Agrega tu primera tarea";
           taskList.innerHTML = `
             <div class="empty">
-              <div class="empty-icon">📋</div>
+              <div class="empty-icon">${icon}</div>
               <div>${msg}</div>
             </div>`;
           return;
@@ -904,17 +1000,24 @@
           const age = daysOld(t.createdAt);
           const isOld = age >= 3 && !t.completed;
           const cat = CATEGORIES[t.category] || CATEGORIES.trabajo;
+          const classes = [
+            'task',
+            t.completed ? 'completed' : '',
+            t.urgent ? 'urgent-task' : '',
+            isOld && !t.urgent ? 'old-task' : ''
+          ].filter(Boolean).join(' ');
+
           return `
             <div class="task-wrapper">
               <div class="task-delete-bg">🗑️</div>
-              <div class="task ${t.completed ? 'completed' : ''} ${isOld ? 'old-task' : ''}"
-                   data-task-id="${t.id}" style="--cat-color:${cat.color}">
+              <div class="${classes}" data-task-id="${t.id}" style="--cat-color:${cat.color}">
                 <input type="checkbox" ${t.completed ? "checked" : ""} data-role="check" />
                 <div class="task-content">
                   <div class="task-text" data-role="text">${escapeHtml(t.text)}</div>
                   <div class="task-meta">
+                    ${t.urgent ? `<span class="task-urgent-badge" data-role="urgent-toggle">⭐ Urgente</span>` : ''}
                     <span class="task-category" style="background:${cat.color}">${cat.name}</span>
-                    ${isOld ? `<span class="task-age">⚠️ ${age} días</span>` : ''}
+                    ${isOld && !t.urgent ? `<span class="task-age">⚠️ ${age} días</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -930,6 +1033,15 @@
 
           const check = taskEl.querySelector('[data-role="check"]');
           check.addEventListener('change', () => toggleTask(id));
+
+          // Tap en badge "⭐ Urgente" para toggle
+          const urgentBadge = taskEl.querySelector('[data-role="urgent-toggle"]');
+          if (urgentBadge) {
+            urgentBadge.addEventListener('click', (e) => {
+              e.stopPropagation();
+              toggleUrgent(id);
+            });
+          }
 
           const textEl = taskEl.querySelector('[data-role="text"]');
           let lastTap = 0;
@@ -958,7 +1070,7 @@
         let dragging = false, moved = false, locked = false, cancelled = false;
 
         taskEl.addEventListener('touchstart', (e) => {
-          if (editingId !== null || e.target.dataset.role === 'check') {
+          if (editingId !== null || e.target.dataset.role) {
             cancelled = true;
             return;
           }
