@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mis Pendientes</title>
   <style>
     * {
@@ -10,54 +10,56 @@
       padding: 0;
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background-color: #f5f7fa;
       color: #1f2937;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: 20px 16px;
+      padding-bottom: 40px;
     }
 
     .container {
-      max-width: 640px;
+      max-width: 480px;
       margin: 0 auto;
     }
 
     header {
-      margin-bottom: 32px;
+      margin-bottom: 24px;
     }
 
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.5rem;
       font-weight: 600;
       color: #111827;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .subtitle {
       color: #6b7280;
-      font-size: 0.95rem;
+      font-size: 0.875rem;
     }
 
     .input-section {
       background: #ffffff;
-      padding: 20px;
+      padding: 16px;
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .input-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
     }
 
     input[type="text"] {
       flex: 1;
-      padding: 12px 16px;
+      padding: 14px 16px;
       border: 1px solid #e5e7eb;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1rem;
       outline: none;
       transition: border-color 0.2s;
@@ -71,15 +73,16 @@
       background-color: #2563eb;
       color: white;
       border: none;
-      padding: 0 24px;
-      border-radius: 8px;
+      padding: 0 20px;
+      border-radius: 10px;
       font-size: 1rem;
       font-weight: 500;
       cursor: pointer;
       transition: background-color 0.2s;
+      min-width: 80px;
     }
 
-    button.add-btn:hover {
+    button.add-btn:active {
       background-color: #1d4ed8;
     }
 
@@ -87,21 +90,23 @@
       display: flex;
       gap: 8px;
       margin-bottom: 16px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      padding-bottom: 4px;
     }
 
     .filter-btn {
       background: transparent;
       border: 1px solid #e5e7eb;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.875rem;
       color: #4b5563;
       cursor: pointer;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
-    .filter-btn:hover {
+    .filter-btn:active {
       background-color: #f9fafb;
     }
 
@@ -115,8 +120,8 @@
       display: flex;
       justify-content: space-between;
       color: #6b7280;
-      font-size: 0.9rem;
-      margin-bottom: 16px;
+      font-size: 0.875rem;
+      margin-bottom: 12px;
       padding: 0 4px;
     }
 
@@ -130,7 +135,7 @@
     .task {
       display: flex;
       align-items: center;
-      padding: 16px 20px;
+      padding: 16px;
       border-bottom: 1px solid #f3f4f6;
       gap: 12px;
     }
@@ -140,8 +145,8 @@
     }
 
     .task input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       cursor: pointer;
       accent-color: #2563eb;
       flex-shrink: 0;
@@ -149,9 +154,10 @@
 
     .task-text {
       flex: 1;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: #1f2937;
       word-break: break-word;
+      line-height: 1.4;
     }
 
     .task.completed .task-text {
@@ -164,138 +170,256 @@
       border: none;
       color: #ef4444;
       cursor: pointer;
-      font-size: 0.9rem;
-      padding: 6px 10px;
-      border-radius: 6px;
+      font-size: 0.875rem;
+      padding: 8px 12px;
+      border-radius: 8px;
       transition: background-color 0.2s;
     }
 
-    .delete-btn:hover {
+    .delete-btn:active {
       background-color: #fef2f2;
     }
 
     .empty {
-      padding: 48px 20px;
+      padding: 40px 20px;
       text-align: center;
       color: #9ca3af;
       font-size: 0.95rem;
     }
 
-    @media (max-width: 480px) {
-      h1 { font-size: 1.5rem; }
-      .input-row { flex-direction: column; }
-      button.add-btn { padding: 12px; }
+    /* Pantalla de acceso */
+    .access-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .access-screen h2 {
+      font-size: 1.5rem;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .access-screen p {
+      color: #6b7280;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .access-screen .id-display {
+      background: #f3f4f6;
+      padding: 16px 24px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 1.1rem;
+      color: #2563eb;
+      margin-bottom: 16px;
+      word-break: break-all;
+    }
+
+    .access-screen .copy-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .access-screen .copy-btn:active {
+      background: #1d4ed8;
+    }
+
+    .denied {
+      color: #ef4444;
+      font-size: 1.1rem;
+      font-weight: 500;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Mis Pendientes</h1>
-      <p class="subtitle">Organiza tu día de forma simple</p>
-    </header>
-
-    <section class="input-section">
-      <div class="input-row">
-        <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" />
-        <button class="add-btn" onclick="addTask()">Agregar</button>
-      </div>
-    </section>
-
-    <div class="filters">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="pending">Pendientes</button>
-      <button class="filter-btn" data-filter="completed">Completados</button>
-    </div>
-
-    <div class="stats">
-      <span id="pendingCount">0 pendientes</span>
-      <span id="completedCount">0 completados</span>
-    </div>
-
-    <div class="task-list" id="taskList"></div>
-  </div>
+  <div class="container" id="app"></div>
 
   <script>
-    let tasks = JSON.parse(localStorage.getItem("pendientes")) || [];
-    let currentFilter = "all";
+    // Sistema de ID secreto
+    const MY_ID = localStorage.getItem("mi_id_secreto");
+    const URL_ID = window.location.hash.slice(1);
 
-    const taskInput = document.getElementById("taskInput");
-    const taskList = document.getElementById("taskList");
-    const pendingCount = document.getElementById("pendingCount");
-    const completedCount = document.getElementById("completedCount");
+    const app = document.getElementById("app");
 
-    taskInput.addEventListener("keypress", (e) => {
-      if (e.key === "Enter") addTask();
-    });
+    // Primera vez: generar ID
+    if (!MY_ID) {
+      const newId = generateId();
+      localStorage.setItem("mi_id_secreto", newId);
+      window.location.hash = newId;
+      showAccessScreen(newId);
+    } 
+    // No tiene ID en URL
+    else if (!URL_ID) {
+      window.location.hash = MY_ID;
+      showMainApp();
+    } 
+    // ID incorrecto
+    else if (URL_ID !== MY_ID) {
+      showDenied();
+    } 
+    // ID correcto
+    else {
+      showMainApp();
+    }
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
+    function generateId() {
+      return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+    }
+
+    function showAccessScreen(id) {
+      const url = window.location.origin + window.location.pathname + "#" + id;
+      app.innerHTML = `
+        <div class="access-screen">
+          <h2>¡Bienvenido!</h2>
+          <p>Tu ID secreto es:</p>
+          <div class="id-display">${id}</div>
+          <p style="font-size: 0.875rem; margin-bottom: 20px;">
+            Guarda esta URL para acceder:<br>
+            <strong style="color: #2563eb; word-break: break-all;">${url}</strong>
+          </p>
+          <button class="copy-btn" onclick="copyUrl('${url}')">Copiar URL</button>
+        </div>
+      `;
+    }
+
+    function showDenied() {
+      app.innerHTML = `
+        <div class="access-screen">
+          <h2>Acceso Denegado</h2>
+          <p class="denied">No tienes permiso para acceder</p>
+        </div>
+      `;
+    }
+
+    function copyUrl(url) {
+      navigator.clipboard.writeText(url).then(() => {
+        alert("URL copiada al portapapeles");
+      });
+    }
+
+    function showMainApp() {
+      app.innerHTML = `
+        <header>
+          <h1>Mis Pendientes</h1>
+          <p class="subtitle">Organiza tu día</p>
+        </header>
+
+        <section class="input-section">
+          <div class="input-row">
+            <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" />
+            <button class="add-btn" onclick="addTask()">+</button>
+          </div>
+        </section>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="pending">Pendientes</button>
+          <button class="filter-btn" data-filter="completed">Completados</button>
+        </div>
+
+        <div class="stats">
+          <span id="pendingCount">0 pendientes</span>
+          <span id="completedCount">0 completados</span>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      `;
+
+      initApp();
+    }
+
+    function initApp() {
+      let tasks = JSON.parse(localStorage.getItem("pendientes")) || [];
+      let currentFilter = "all";
+
+      const taskInput = document.getElementById("taskInput");
+      const taskList = document.getElementById("taskList");
+      const pendingCount = document.getElementById("pendingCount");
+      const completedCount = document.getElementById("completedCount");
+
+      taskInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") addTask();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      window.addTask = function() {
+        const text = taskInput.value.trim();
+        if (!text) return;
+        tasks.unshift({ id: Date.now(), text, completed: false });
+        taskInput.value = "";
+        save();
         render();
-      });
-    });
+      };
 
-    function addTask() {
-      const text = taskInput.value.trim();
-      if (!text) return;
-      tasks.unshift({ id: Date.now(), text, completed: false });
-      taskInput.value = "";
-      save();
-      render();
-    }
+      window.toggleTask = function(id) {
+        tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+        save();
+        render();
+      };
 
-    function toggleTask(id) {
-      tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
-      save();
-      render();
-    }
+      window.deleteTask = function(id) {
+        tasks = tasks.filter(t => t.id !== id);
+        save();
+        render();
+      };
 
-    function deleteTask(id) {
-      tasks = tasks.filter(t => t.id !== id);
-      save();
-      render();
-    }
-
-    function save() {
-      localStorage.setItem("pendientes", JSON.stringify(tasks));
-    }
-
-    function render() {
-      const filtered = tasks.filter(t => {
-        if (currentFilter === "pending") return !t.completed;
-        if (currentFilter === "completed") return t.completed;
-        return true;
-      });
-
-      const pending = tasks.filter(t => !t.completed).length;
-      const completed = tasks.filter(t => t.completed).length;
-      pendingCount.textContent = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
-      completedCount.textContent = `${completed} completado${completed !== 1 ? "s" : ""}`;
-
-      if (filtered.length === 0) {
-        taskList.innerHTML = `<div class="empty">No hay tareas para mostrar</div>`;
-        return;
+      function save() {
+        localStorage.setItem("pendientes", JSON.stringify(tasks));
       }
 
-      taskList.innerHTML = filtered.map(t => `
-        <div class="task ${t.completed ? "completed" : ""}">
-          <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTask(${t.id})" />
-          <span class="task-text">${escapeHtml(t.text)}</span>
-          <button class="delete-btn" onclick="deleteTask(${t.id})">Eliminar</button>
-        </div>
-      `).join("");
-    }
+      function render() {
+        const filtered = tasks.filter(t => {
+          if (currentFilter === "pending") return !t.completed;
+          if (currentFilter === "completed") return t.completed;
+          return true;
+        });
 
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
+        const pending = tasks.filter(t => !t.completed).length;
+        const completed = tasks.filter(t => t.completed).length;
+        pendingCount.textContent = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
+        completedCount.textContent = `${completed} completado${completed !== 1 ? "s" : ""}`;
 
-    render();
+        if (filtered.length === 0) {
+          taskList.innerHTML = `<div class="empty">No hay tareas</div>`;
+          return;
+        }
+
+        taskList.innerHTML = filtered.map(t => `
+          <div class="task ${t.completed ? "completed" : ""}">
+            <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTask(${t.id})" />
+            <span class="task-text">${escapeHtml(t.text)}</span>
+            <button class="delete-btn" onclick="deleteTask(${t.id})">✕</button>
+          </div>
+        `).join("");
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      render();
+    }
   </script>
 </body>
 </html>
