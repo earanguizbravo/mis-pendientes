@@ -14,6 +14,7 @@
       --accent: #2563eb;
       --danger: #ef4444;
       --success: #10b981;
+      --warning: #f59e0b;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -26,6 +27,7 @@
         --accent: #3b82f6;
         --danger: #f87171;
         --success: #34d399;
+        --warning: #fbbf24;
       }
     }
 
@@ -41,37 +43,24 @@
       background-color: var(--bg-primary);
       color: var(--text-primary);
       min-height: 100vh;
-      padding: 20px 16px;
-      padding-bottom: 40px;
+      padding: 20px 16px 60px;
       transition: background-color 0.3s, color 0.3s;
     }
 
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-    }
+    .container { max-width: 480px; margin: 0 auto; }
 
-    header {
-      margin-bottom: 24px;
-    }
+    header { margin-bottom: 24px; }
 
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
+    h1 { font-size: 1.5rem; font-weight: 600; margin-bottom: 4px; }
 
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 0.875rem;
-    }
+    .subtitle { color: var(--text-secondary); font-size: 0.875rem; }
 
     .progress-bar {
       background: var(--bg-card);
-      padding: 12px 16px;
-      border-radius: 10px;
+      padding: 14px 16px;
+      border-radius: 12px;
       margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
     .progress-text {
@@ -79,7 +68,7 @@
       justify-content: space-between;
       font-size: 0.875rem;
       color: var(--text-secondary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .progress-track {
@@ -92,25 +81,27 @@
     .progress-fill {
       height: 100%;
       background: var(--success);
-      transition: width 0.3s;
+      width: 0%;
+      transition: width 0.3s ease;
     }
 
     .input-section {
       background: var(--bg-card);
       padding: 16px;
       border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
     }
 
     .input-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     input[type="text"] {
       flex: 1;
+      min-width: 0;
       padding: 14px 16px;
       border: 1px solid var(--border-color);
       border-radius: 10px;
@@ -121,33 +112,33 @@
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus {
-      border-color: var(--accent);
-    }
+    input[type="text"]:focus { border-color: var(--accent); }
 
     button.add-btn {
       background-color: var(--accent);
-      color: white;
+      color: #fff;
       border: none;
-      padding: 0 20px;
       border-radius: 10px;
-      font-size: 1.25rem;
-      font-weight: 500;
+      font-size: 1.5rem;
+      line-height: 1;
       cursor: pointer;
+      min-width: 54px;
       transition: opacity 0.2s;
-      min-width: 50px;
     }
 
-    button.add-btn:active {
-      opacity: 0.8;
-    }
+    button.add-btn:active { opacity: 0.75; }
 
-    .category-select {
+    .category-select,
+    .filters {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
+      scrollbar-width: none;
     }
+
+    .category-select::-webkit-scrollbar,
+    .filters::-webkit-scrollbar { display: none; }
 
     .category-btn {
       background: transparent;
@@ -157,23 +148,17 @@
       font-size: 0.875rem;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.2s;
       white-space: nowrap;
+      transition: all 0.2s;
     }
 
     .category-btn.active {
-      border-color: var(--cat-color, var(--accent));
-      background: var(--cat-color, var(--accent));
-      color: white;
+      border-color: var(--cat-color);
+      background: var(--cat-color);
+      color: #fff;
     }
 
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
+    .filters { margin-bottom: 16px; }
 
     .filter-btn {
       background: transparent;
@@ -183,17 +168,13 @@
       font-size: 0.875rem;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: all 0.2s;
       white-space: nowrap;
-    }
-
-    .filter-btn:active {
-      opacity: 0.7;
+      transition: all 0.2s;
     }
 
     .filter-btn.active {
       background-color: var(--accent);
-      color: white;
+      color: #fff;
       border-color: var(--accent);
     }
 
@@ -206,80 +187,112 @@
       padding: 0 4px;
     }
 
+    .backup-section {
+      background: var(--bg-card);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .backup-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .backup-btn {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .backup-btn:active { opacity: 0.7; }
+
+    .backup-btn.export { border-color: var(--success); color: var(--success); }
+    .backup-btn.import { border-color: var(--accent); color: var(--accent); }
+
+    .backup-info {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .hint {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      margin-top: 16px;
+      opacity: 0.8;
+    }
+
     .task-list {
       background: var(--bg-card);
       border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       overflow: hidden;
     }
 
-    .task-wrapper {
-      position: relative;
-      overflow: hidden;
-    }
+    .task-wrapper { position: relative; overflow: hidden; }
 
     .task-delete-bg {
       position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      width: 80px;
+      right: 0; top: 0; bottom: 0;
+      width: 90px;
       background: var(--danger);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-size: 1.5rem;
+      color: #fff;
+      font-size: 1.4rem;
     }
 
     .task {
       display: flex;
       align-items: center;
+      gap: 12px;
       padding: 16px;
       border-bottom: 1px solid var(--border-color);
-      gap: 12px;
       background: var(--bg-card);
       position: relative;
-      transition: transform 0.2s;
+      transform: translateX(0);
       touch-action: pan-y;
     }
 
-    .task:last-child {
-      border-bottom: none;
-    }
+    .task-wrapper:last-child .task { border-bottom: none; }
 
     .task::before {
       content: '';
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
+      left: 0; top: 0; bottom: 0;
       width: 4px;
-      background: var(--cat-color, var(--accent));
+      background: var(--cat-color);
     }
 
-    .task.old-task::before {
-      background: #f59e0b;
-    }
+    .task.old-task::before { background: var(--warning); }
 
     .task input[type="checkbox"] {
       width: 22px;
       height: 22px;
-      cursor: pointer;
       accent-color: var(--accent);
       flex-shrink: 0;
+      cursor: pointer;
     }
 
-    .task-content {
-      flex: 1;
-      min-width: 0;
-    }
+    .task-content { flex: 1; min-width: 0; }
 
     .task-text {
       font-size: 0.95rem;
-      color: var(--text-primary);
-      word-break: break-word;
       line-height: 1.4;
+      word-break: break-word;
+      color: var(--text-primary);
     }
 
     .task.completed .task-text {
@@ -289,79 +302,130 @@
 
     .task-meta {
       display: flex;
+      align-items: center;
       gap: 8px;
-      margin-top: 4px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
+      margin-top: 6px;
+      font-size: 0.7rem;
     }
 
     .task-category {
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: var(--cat-color, var(--accent));
-      color: white;
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: #fff;
       font-weight: 500;
     }
 
-    .task-age {
-      color: #f59e0b;
-      font-weight: 500;
-    }
+    .task-age { color: var(--warning); font-weight: 600; }
 
     .task-edit-input {
       width: 100%;
-      padding: 8px;
+      padding: 10px;
       border: 1px solid var(--accent);
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.95rem;
       background: var(--bg-primary);
       color: var(--text-primary);
+      outline: none;
     }
 
     .empty {
-      padding: 40px 20px;
+      padding: 44px 20px;
       text-align: center;
       color: var(--text-secondary);
       font-size: 0.95rem;
     }
 
-    .empty-icon {
-      font-size: 3rem;
-      margin-bottom: 12px;
-    }
+    .empty-icon { font-size: 2.75rem; margin-bottom: 12px; }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
+      transform: translateX(-50%) translateY(140px);
       background: var(--text-primary);
       color: var(--bg-primary);
-      padding: 12px 20px;
+      padding: 12px 18px;
       border-radius: 10px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      transition: transform 0.3s;
+      gap: 14px;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
       z-index: 1000;
+      max-width: 90vw;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
 
     .toast button {
       background: transparent;
       border: none;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      padding: 4px 8px;
+      padding: 4px 6px;
     }
 
-    /* Pantalla de acceso */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .modal p {
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .modal-btn.cancel {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-btn.confirm {
+      background: var(--accent);
+      color: #fff;
+    }
+
     .access-screen {
       display: flex;
       flex-direction: column;
@@ -372,43 +436,36 @@
       padding: 20px;
     }
 
-    .access-screen h2 {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-    }
+    .access-screen h2 { font-size: 1.5rem; margin-bottom: 12px; }
 
     .access-screen p {
       color: var(--text-secondary);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       line-height: 1.5;
     }
 
-    .access-screen .id-display {
+    .id-display {
       background: var(--bg-card);
-      padding: 16px 24px;
+      padding: 16px 20px;
       border-radius: 10px;
       font-family: monospace;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--accent);
       margin-bottom: 16px;
       word-break: break-all;
     }
 
-    .access-screen .copy-btn {
+    .copy-btn {
       background: var(--accent);
-      color: white;
+      color: #fff;
       border: none;
-      padding: 12px 24px;
+      padding: 14px 26px;
       border-radius: 10px;
       font-size: 1rem;
       cursor: pointer;
     }
 
-    .denied {
-      color: var(--danger);
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
+    .denied { color: var(--danger); font-weight: 500; }
   </style>
 </head>
 <body>
@@ -417,13 +474,13 @@
 
   <script>
     const CATEGORIES = {
-      trabajo: { name: 'Trabajo', color: '#2563eb' },
-      casa: { name: 'Casa', color: '#10b981' },
+      trabajo:      { name: 'Trabajo',      color: '#2563eb' },
+      casa:         { name: 'Casa',         color: '#10b981' },
       congregacion: { name: 'Congregación', color: '#8b5cf6' },
-      familia: { name: 'Familia', color: '#f59e0b' }
+      familia:      { name: 'Familia',      color: '#f59e0b' }
     };
 
-    const MY_ID = localStorage.getItem("mi_id_secreto");
+    const MY_ID  = localStorage.getItem("mi_id_secreto");
     const URL_ID = window.location.hash.slice(1);
     const app = document.getElementById("app");
 
@@ -452,28 +509,30 @@
           <h2>¡Bienvenido!</h2>
           <p>Tu ID secreto es:</p>
           <div class="id-display">${id}</div>
-          <p style="font-size: 0.875rem; margin-bottom: 20px;">
-            Guarda esta URL para acceder:<br>
-            <strong style="color: var(--accent); word-break: break-all;">${url}</strong>
+          <p style="font-size:0.875rem">
+            Guarda esta URL en tus favoritos:<br>
+            <strong style="color:var(--accent);word-break:break-all">${url}</strong>
           </p>
-          <button class="copy-btn" onclick="copyUrl('${url}')">Copiar URL</button>
+          <button class="copy-btn" id="copyBtn">Copiar URL</button>
         </div>
       `;
+      document.getElementById("copyBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          document.getElementById("copyBtn").textContent = "¡Copiada!";
+        } catch {
+          prompt("Copia tu URL:", url);
+        }
+      });
     }
 
     function showDenied() {
       app.innerHTML = `
         <div class="access-screen">
-          <h2>Acceso Denegado</h2>
+          <h2>Acceso denegado</h2>
           <p class="denied">No tienes permiso para acceder</p>
         </div>
       `;
-    }
-
-    function copyUrl(url) {
-      navigator.clipboard.writeText(url).then(() => {
-        alert("URL copiada al portapapeles");
-      });
     }
 
     function showMainApp() {
@@ -489,25 +548,31 @@
             <span id="progressPercent">0%</span>
           </div>
           <div class="progress-track">
-            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            <div class="progress-fill" id="progressFill"></div>
           </div>
         </div>
 
         <section class="input-section">
           <div class="input-row">
-            <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" autofocus />
-            <button class="add-btn" onclick="addTask()">+</button>
+            <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" autocomplete="off" />
+            <button class="add-btn" id="addBtn">+</button>
           </div>
           <div class="category-select" id="categorySelect">
             ${Object.entries(CATEGORIES).map(([key, cat], i) => `
-              <button class="category-btn ${i === 0 ? 'active' : ''}" 
-                      data-category="${key}" 
-                      style="--cat-color: ${cat.color}">
-                ${cat.name}
-              </button>
+              <button class="category-btn ${i === 0 ? 'active' : ''}"
+                      data-category="${key}"
+                      style="--cat-color:${cat.color}">${cat.name}</button>
             `).join('')}
           </div>
         </section>
+
+        <div class="backup-section">
+          <div class="backup-buttons">
+            <button class="backup-btn export" id="exportBtn">⬇️ Exportar</button>
+            <button class="backup-btn import" id="importBtn">⬆️ Importar</button>
+          </div>
+          <div class="backup-info" id="backupInfo">Último respaldo: nunca</div>
+        </div>
 
         <div class="filters">
           <button class="filter-btn active" data-filter="all">Todos</button>
@@ -521,29 +586,47 @@
         </div>
 
         <div class="task-list" id="taskList"></div>
-      `;
 
+        <p class="hint">Doble tap para editar · Desliza a la izquierda para eliminar</p>
+      `;
       initApp();
     }
 
     function initApp() {
-      let tasks = JSON.parse(localStorage.getItem("pendientes")) || [];
+      const STORAGE_KEY = "pendientes";
+      let tasks = load();
       let currentFilter = "all";
-      let selectedCategory = "trabajo";
+      let selectedCategory = localStorage.getItem("ultima_categoria") || "trabajo";
+      let editingId = null;
+      let undoTimer = null;
 
-      const taskInput = document.getElementById("taskInput");
-      const taskList = document.getElementById("taskList");
-      const pendingCount = document.getElementById("pendingCount");
-      const completedCount = document.getElementById("completedCount");
-      const progressText = document.getElementById("progressText");
+      const taskInput       = document.getElementById("taskInput");
+      const taskList        = document.getElementById("taskList");
+      const pendingCount    = document.getElementById("pendingCount");
+      const completedCount  = document.getElementById("completedCount");
+      const progressText    = document.getElementById("progressText");
       const progressPercent = document.getElementById("progressPercent");
-      const progressFill = document.getElementById("progressFill");
+      const progressFill    = document.getElementById("progressFill");
+      const toast           = document.getElementById("toast");
+      const backupInfo      = document.getElementById("backupInfo");
 
-      taskInput.focus();
+      updateBackupInfo();
 
-      taskInput.addEventListener("keypress", (e) => {
-        if (e.key === "Enter") addTask();
+      document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.category === selectedCategory);
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedCategory = btn.dataset.category;
+          localStorage.setItem("ultima_categoria", selectedCategory);
+        });
       });
+
+      document.getElementById("addBtn").addEventListener("click", addTask);
+      taskInput.addEventListener("keydown", e => { if (e.key === "Enter") addTask(); });
+
+      document.getElementById("exportBtn").addEventListener("click", exportTasks);
+      document.getElementById("importBtn").addEventListener("click", importTasks);
 
       document.querySelectorAll(".filter-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -554,207 +637,384 @@
         });
       });
 
-      document.querySelectorAll(".category-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedCategory = btn.dataset.category;
-        });
-      });
+      function load() {
+        let data = [];
+        try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { data = []; }
+        return data.map(t => ({
+          ...t,
+          category: CATEGORIES[t.category] ? t.category : 'trabajo',
+          createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString()
+        }));
+      }
 
-      window.addTask = function() {
+      function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      }
+
+      function addTask() {
         const text = taskInput.value.trim();
-        if (!text) return;
-        const newTask = {
+        if (!text) { taskInput.focus(); return; }
+        tasks.unshift({
           id: Date.now(),
           text,
           completed: false,
           category: selectedCategory,
           createdAt: new Date().toISOString()
-        };
-        tasks.unshift(newTask);
+        });
         taskInput.value = "";
         save();
         render();
-        taskList.scrollTop = 0;
-      };
+        taskInput.focus();
+      }
 
-      window.toggleTask = function(id) {
-        tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+      function toggleTask(id) {
+        const t = tasks.find(t => t.id === id);
+        if (!t) return;
+        t.completed = !t.completed;
         if (navigator.vibrate) navigator.vibrate(10);
         save();
         render();
-      };
+      }
 
-      window.deleteTask = function(id, showUndo = true) {
-        const taskToDelete = tasks.find(t => t.id === id);
-        tasks = tasks.filter(t => t.id !== id);
+      function deleteTask(id) {
+        const index = tasks.findIndex(t => t.id === id);
+        if (index === -1) return;
+        const [removed] = tasks.splice(index, 1);
         save();
         render();
-        
-        if (showUndo && taskToDelete) {
-          showUndoToast(taskToDelete);
-        }
-      };
+        showUndoToast(removed, index);
+      }
 
-      window.editTask = function(id) {
+      function startEdit(id) {
+        if (editingId !== null) return;
         const task = tasks.find(t => t.id === id);
-        if (!task) return;
-        
         const taskEl = document.querySelector(`[data-task-id="${id}"]`);
+        if (!task || !taskEl) return;
         const textEl = taskEl.querySelector('.task-text');
-        
+        if (!textEl) return;
+
+        editingId = id;
         const input = document.createElement('input');
         input.type = 'text';
         input.className = 'task-edit-input';
         input.value = task.text;
-        
         textEl.replaceWith(input);
         input.focus();
-        input.select();
+        input.setSelectionRange(input.value.length, input.value.length);
 
-        const saveEdit = () => {
+        let closed = false;
+        const finish = (commit) => {
+          if (closed) return;
+          closed = true;
           const newText = input.value.trim();
-          if (newText && newText !== task.text) {
-            task.text = newText;
-            save();
-          }
+          if (commit && newText) { task.text = newText; save(); }
+          editingId = null;
           render();
         };
 
-        input.addEventListener('blur', saveEdit);
-        input.addEventListener('keypress', (e) => {
-          if (e.key === 'Enter') saveEdit();
+        input.addEventListener('blur', () => finish(true));
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+          if (e.key === 'Escape') { e.preventDefault(); finish(false); }
         });
-      };
-
-      function save() {
-        localStorage.setItem("pendientes", JSON.stringify(tasks));
       }
 
-      function getTaskAge(createdAt) {
-        const now = new Date();
-        const created = new Date(createdAt);
-        const diffDays = Math.floor((now - created) / (1000 * 60 * 60 * 24));
-        return diffDays;
-      }
+      function showUndoToast(deletedTask, index) {
+        clearTimeout(undoTimer);
+        toast.innerHTML = `<span>Tarea eliminada</span><button id="undoBtn">Deshacer</button>`;
+        toast.classList.add('show');
 
-      function render() {
-        const filtered = tasks.filter(t => {
-          if (currentFilter === "pending") return !t.completed;
-          if (currentFilter === "completed") return t.completed;
-          return true;
+        document.getElementById("undoBtn").addEventListener("click", () => {
+          tasks.splice(Math.min(index, tasks.length), 0, deletedTask);
+          save();
+          render();
+          hideToast();
         });
 
-        const pending = tasks.filter(t => !t.completed).length;
-        const completed = tasks.filter(t => t.completed).length;
-        const total = tasks.length;
-        const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+        undoTimer = setTimeout(hideToast, 4000);
+      }
 
-        pendingCount.textContent = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
-        completedCount.textContent = `${completed} completado${completed !== 1 ? "s" : ""}`;
-        progressText.textContent = `${completed} de ${total} completadas`;
-        progressPercent.textContent = `${percent}%`;
-        progressFill.style.width = `${percent}%`;
+      function hideToast() {
+        clearTimeout(undoTimer);
+        toast.classList.remove('show');
+      }
 
-        if (filtered.length === 0) {
-          taskList.innerHTML = `
-            <div class="empty">
-              <div class="empty-icon">📋</div>
-              <div>¡Día despejado! Agrega tu primera tarea</div>
+      function showToast(message, duration = 3000) {
+        toast.innerHTML = `<span>${message}</span>`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), duration);
+      }
+
+      function showModal(title, message, onConfirm) {
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        overlay.innerHTML = `
+          <div class="modal">
+            <h3>${title}</h3>
+            <p>${message}</p>
+            <div class="modal-buttons">
+              <button class="modal-btn cancel">Cancelar</button>
+              <button class="modal-btn confirm">Confirmar</button>
             </div>
-          `;
+          </div>
+        `;
+        document.body.appendChild(overlay);
+
+        const cancel = () => document.body.removeChild(overlay);
+        overlay.querySelector('.cancel').addEventListener('click', cancel);
+        overlay.querySelector('.confirm').addEventListener('click', () => {
+          cancel();
+          onConfirm();
+        });
+      }
+
+      function exportTasks() {
+        if (tasks.length === 0) {
+          showToast("No hay tareas para exportar");
           return;
         }
 
-        taskList.innerHTML = filtered.map(t => {
-          const age = getTaskAge(t.createdAt);
-          const isOld = age >= 3 && !t.completed;
-          const cat = CATEGORIES[t.category] || CATEGORIES.trabajo;
-          
-          return `
-            <div class="task-wrapper">
-              <div class="task-delete-bg">🗑️</div>
-              <div class="task ${t.completed ? 'completed' : ''} ${isOld ? 'old-task' : ''}" 
-                   data-task-id="${t.id}" 
-                   style="--cat-color: ${cat.color}">
-                <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTask(${t.id})" />
-                <div class="task-content">
-                  <div class="task-text" ondblclick="editTask(${t.id})">${escapeHtml(t.text)}</div>
-                  <div class="task-meta">
-                    <span class="task-category" style="background: ${cat.color}">${cat.name}</span>
-                    ${isOld ? `<span class="task-age">⚠️ ${age} días</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        initSwipe();
-      }
-
-      function initSwipe() {
-        document.querySelectorAll('.task').forEach(taskEl => {
-          let startX = 0;
-          let currentX = 0;
-          let isDragging = false;
-
-          taskEl.addEventListener('touchstart', (e) => {
-            startX = e.touches[0].clientX;
-            isDragging = true;
-          });
-
-          taskEl.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            currentX = e.touches[0].clientX;
-            const diff = startX - currentX;
-            
-            if (diff > 0) {
-              taskEl.style.transform = `translateX(-${Math.min(diff, 80)}px)`;
-            }
-          });
-
-          taskEl.addEventListener('touchend', () => {
-            if (!isDragging) return;
-            const diff = startX - currentX;
-            
-            if (diff > 60) {
-              const taskId = parseInt(taskEl.dataset.taskId);
-              deleteTask(taskId);
-            } else {
-              taskEl.style.transform = 'translateX(0)';
-            }
-            
-            isDragging = false;
-          });
-        });
-      }
-
-      function showUndoToast(deletedTask) {
-        const toast = document.getElementById('toast');
-        toast.innerHTML = `
-          <span>Tarea eliminada</span>
-          <button onclick="undoDelete()">Deshacer</button>
-        `;
-        toast.classList.add('show');
-
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 3000);
-
-        window.undoDelete = function() {
-          tasks.unshift(deletedTask);
-          save();
-          render();
-          toast.classList.remove('show');
+        const data = {
+          version: 1,
+          exportDate: new Date().toISOString(),
+          tasks: tasks
         };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const date = new Date().toISOString().split('T')[0];
+        a.href = url;
+        a.download = `pendientes-backup-${date}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        localStorage.setItem("ultimo_respaldo", new Date().toISOString());
+        updateBackupInfo();
+        showToast(`✓ ${tasks.length} tareas exportadas`);
+      }
+
+      function importTasks() {
+        showModal(
+          "Importar tareas",
+          "Esto reemplazará todas tus tareas actuales. ¿Deseas continuar?",
+          () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'application/json';
+            input.addEventListener('change', (e) => {
+              const file = e.target.files[0];
+              if (!file) return;
+
+              const reader = new FileReader();
+              reader.onload = (event) => {
+                try {
+                  const data = JSON.parse(event.target.result);
+                  if (!data.tasks || !Array.isArray(data.tasks)) {
+                    throw new Error("Formato inválido");
+                  }
+
+                  tasks = data.tasks.map(t => ({
+                    ...t,
+                    category: CATEGORIES[t.category] ? t.category : 'trabajo',
+                    createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString()
+                  }));
+                  save();
+                  render();
+                  showToast(`✓ ${tasks.length} tareas importadas`);
+                } catch (err) {
+                  showToast("❌ Error al importar archivo");
+                }
+              };
+              reader.readAsText(file);
+            });
+            input.click();
+          }
+        );
+      }
+
+      function updateBackupInfo() {
+        const lastBackup = localStorage.getItem("ultimo_respaldo");
+        if (lastBackup) {
+          const date = new Date(lastBackup);
+          const now = new Date();
+          const diffMs = now - date;
+          const diffMins = Math.floor(diffMs / 60000);
+          const diffHours = Math.floor(diffMs / 3600000);
+          const diffDays = Math.floor(diffMs / 86400000);
+
+          let timeAgo;
+          if (diffMins < 1) timeAgo = "hace un momento";
+          else if (diffMins < 60) timeAgo = `hace ${diffMins} min`;
+          else if (diffHours < 24) timeAgo = `hace ${diffHours}h`;
+          else if (diffDays < 7) timeAgo = `hace ${diffDays} día${diffDays !== 1 ? 's' : ''}`;
+          else timeAgo = date.toLocaleDateString('es-CL');
+
+          backupInfo.textContent = `Último respaldo: ${timeAgo}`;
+        } else {
+          backupInfo.textContent = "Último respaldo: nunca";
+        }
+      }
+
+      function daysOld(createdAt) {
+        const diff = Date.now() - new Date(createdAt).getTime();
+        return Math.floor(diff / 86400000);
       }
 
       function escapeHtml(text) {
         const div = document.createElement("div");
         div.textContent = text;
         return div.innerHTML;
+      }
+
+      function render() {
+        const filtered = tasks.filter(t => {
+          if (currentFilter === "pending")   return !t.completed;
+          if (currentFilter === "completed") return t.completed;
+          return true;
+        });
+
+        const completed = tasks.filter(t => t.completed).length;
+        const pending = tasks.length - completed;
+        const percent = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
+
+        pendingCount.textContent   = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
+        completedCount.textContent = `${completed} completada${completed !== 1 ? "s" : ""}`;
+        progressText.textContent   = `${completed} de ${tasks.length} completadas`;
+        progressPercent.textContent = `${percent}%`;
+        progressFill.style.width   = `${percent}%`;
+
+        if (!filtered.length) {
+          const msg = currentFilter === "completed"
+            ? "Aún no completas ninguna tarea"
+            : currentFilter === "pending"
+              ? "¡Todo al día! No tienes pendientes 🎉"
+              : "¡Día despejado! Agrega tu primera tarea";
+          taskList.innerHTML = `
+            <div class="empty">
+              <div class="empty-icon">📋</div>
+              <div>${msg}</div>
+            </div>`;
+          return;
+        }
+
+        taskList.innerHTML = filtered.map(t => {
+          const age = daysOld(t.createdAt);
+          const isOld = age >= 3 && !t.completed;
+          const cat = CATEGORIES[t.category] || CATEGORIES.trabajo;
+          return `
+            <div class="task-wrapper">
+              <div class="task-delete-bg">🗑️</div>
+              <div class="task ${t.completed ? 'completed' : ''} ${isOld ? 'old-task' : ''}"
+                   data-task-id="${t.id}" style="--cat-color:${cat.color}">
+                <input type="checkbox" ${t.completed ? "checked" : ""} data-role="check" />
+                <div class="task-content">
+                  <div class="task-text" data-role="text">${escapeHtml(t.text)}</div>
+                  <div class="task-meta">
+                    <span class="task-category" style="background:${cat.color}">${cat.name}</span>
+                    ${isOld ? `<span class="task-age">⚠️ ${age} días</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+
+        bindTaskEvents();
+      }
+
+      function bindTaskEvents() {
+        document.querySelectorAll('.task').forEach(taskEl => {
+          const id = Number(taskEl.dataset.taskId);
+
+          const check = taskEl.querySelector('[data-role="check"]');
+          check.addEventListener('change', () => toggleTask(id));
+
+          const textEl = taskEl.querySelector('[data-role="text"]');
+          let lastTap = 0;
+          textEl.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTap < 320) {
+              e.preventDefault();
+              lastTap = 0;
+              startEdit(id);
+            } else {
+              lastTap = now;
+            }
+          });
+          textEl.addEventListener('dblclick', () => startEdit(id));
+
+          attachSwipe(taskEl, id);
+        });
+      }
+
+      function attachSwipe(taskEl, id) {
+        const MAX = 90;
+        const THRESHOLD = 80;
+        const DEAD_ZONE = 12;
+
+        let startX = 0, startY = 0, currentX = 0;
+        let dragging = false, moved = false, locked = false, cancelled = false;
+
+        taskEl.addEventListener('touchstart', (e) => {
+          if (editingId !== null || e.target.dataset.role === 'check') {
+            cancelled = true;
+            return;
+          }
+          cancelled = false;
+          startX = currentX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          dragging = true;
+          moved = false;
+          locked = false;
+          taskEl.style.transition = 'none';
+        }, { passive: true });
+
+        taskEl.addEventListener('touchmove', (e) => {
+          if (!dragging || cancelled) return;
+          currentX = e.touches[0].clientX;
+          const dx = startX - currentX;
+          const dy = Math.abs(e.touches[0].clientY - startY);
+
+          if (!locked && dy > Math.abs(dx) && dy > DEAD_ZONE) {
+            cancelled = true;
+            taskEl.style.transition = 'transform 0.2s';
+            taskEl.style.transform = 'translateX(0)';
+            return;
+          }
+
+          if (Math.abs(dx) > DEAD_ZONE) { moved = true; locked = true; }
+
+          if (moved && dx > 0) {
+            taskEl.style.transform = `translateX(-${Math.min(dx, MAX)}px)`;
+          }
+        }, { passive: true });
+
+        const end = () => {
+          if (!dragging) return;
+          dragging = false;
+          const dx = startX - currentX;
+
+          if (!cancelled && moved && dx > THRESHOLD) {
+            if (navigator.vibrate) navigator.vibrate(15);
+            taskEl.style.transition = 'transform 0.18s';
+            taskEl.style.transform = `translateX(-100%)`;
+            setTimeout(() => deleteTask(id), 160);
+          } else {
+            taskEl.style.transition = 'transform 0.2s';
+            taskEl.style.transform = 'translateX(0)';
+          }
+          moved = false;
+          locked = false;
+        };
+
+        taskEl.addEventListener('touchend', end);
+        taskEl.addEventListener('touchcancel', () => {
+          dragging = false; moved = false; cancelled = true;
+          taskEl.style.transition = 'transform 0.2s';
+          taskEl.style.transform = 'translateX(0)';
+        });
       }
 
       render();
