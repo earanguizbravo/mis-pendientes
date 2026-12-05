@@ -5,6 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Mis Pendientes</title>
   <style>
+    :root {
+      --bg-primary: #f5f7fa;
+      --bg-card: #ffffff;
+      --text-primary: #1f2937;
+      --text-secondary: #6b7280;
+      --border-color: #e5e7eb;
+      --accent: #2563eb;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #0f172a;
+        --bg-card: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --border-color: #334155;
+        --accent: #3b82f6;
+        --danger: #f87171;
+        --success: #34d399;
+      }
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -14,11 +38,12 @@
     }
 
     body {
-      background-color: #f5f7fa;
-      color: #1f2937;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
       min-height: 100vh;
       padding: 20px 16px;
       padding-bottom: 40px;
+      transition: background-color 0.3s, color 0.3s;
     }
 
     .container {
@@ -33,57 +58,113 @@
     h1 {
       font-size: 1.5rem;
       font-weight: 600;
-      color: #111827;
       margin-bottom: 4px;
     }
 
     .subtitle {
-      color: #6b7280;
+      color: var(--text-secondary);
       font-size: 0.875rem;
     }
 
+    .progress-bar {
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border-color);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.3s;
+    }
+
     .input-section {
-      background: #ffffff;
+      background: var(--bg-card);
       padding: 16px;
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .input-row {
       display: flex;
       gap: 10px;
+      margin-bottom: 12px;
     }
 
     input[type="text"] {
       flex: 1;
       padding: 14px 16px;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--border-color);
       border-radius: 10px;
       font-size: 1rem;
       outline: none;
+      background: var(--bg-primary);
+      color: var(--text-primary);
       transition: border-color 0.2s;
     }
 
     input[type="text"]:focus {
-      border-color: #2563eb;
+      border-color: var(--accent);
     }
 
     button.add-btn {
-      background-color: #2563eb;
+      background-color: var(--accent);
       color: white;
       border: none;
       padding: 0 20px;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 1.25rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.2s;
-      min-width: 80px;
+      transition: opacity 0.2s;
+      min-width: 50px;
     }
 
     button.add-btn:active {
-      background-color: #1d4ed8;
+      opacity: 0.8;
+    }
+
+    .category-select {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .category-btn {
+      background: transparent;
+      border: 2px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .category-btn.active {
+      border-color: var(--cat-color, var(--accent));
+      background: var(--cat-color, var(--accent));
+      color: white;
     }
 
     .filters {
@@ -96,95 +177,188 @@
 
     .filter-btn {
       background: transparent;
-      border: 1px solid #e5e7eb;
+      border: 1px solid var(--border-color);
       padding: 10px 16px;
       border-radius: 10px;
       font-size: 0.875rem;
-      color: #4b5563;
+      color: var(--text-secondary);
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
     }
 
     .filter-btn:active {
-      background-color: #f9fafb;
+      opacity: 0.7;
     }
 
     .filter-btn.active {
-      background-color: #2563eb;
+      background-color: var(--accent);
       color: white;
-      border-color: #2563eb;
+      border-color: var(--accent);
     }
 
     .stats {
       display: flex;
       justify-content: space-between;
-      color: #6b7280;
+      color: var(--text-secondary);
       font-size: 0.875rem;
       margin-bottom: 12px;
       padding: 0 4px;
     }
 
     .task-list {
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: 12px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
       overflow: hidden;
+    }
+
+    .task-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task-delete-bg {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 80px;
+      background: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
     }
 
     .task {
       display: flex;
       align-items: center;
       padding: 16px;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid var(--border-color);
       gap: 12px;
+      background: var(--bg-card);
+      position: relative;
+      transition: transform 0.2s;
+      touch-action: pan-y;
     }
 
     .task:last-child {
       border-bottom: none;
     }
 
+    .task::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--cat-color, var(--accent));
+    }
+
+    .task.old-task::before {
+      background: #f59e0b;
+    }
+
     .task input[type="checkbox"] {
       width: 22px;
       height: 22px;
       cursor: pointer;
-      accent-color: #2563eb;
+      accent-color: var(--accent);
       flex-shrink: 0;
     }
 
-    .task-text {
+    .task-content {
       flex: 1;
+      min-width: 0;
+    }
+
+    .task-text {
       font-size: 0.95rem;
-      color: #1f2937;
+      color: var(--text-primary);
       word-break: break-word;
       line-height: 1.4;
     }
 
     .task.completed .task-text {
-      color: #9ca3af;
+      color: var(--text-secondary);
       text-decoration: line-through;
     }
 
-    .delete-btn {
-      background: transparent;
-      border: none;
-      color: #ef4444;
-      cursor: pointer;
-      font-size: 0.875rem;
-      padding: 8px 12px;
-      border-radius: 8px;
-      transition: background-color 0.2s;
+    .task-meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
     }
 
-    .delete-btn:active {
-      background-color: #fef2f2;
+    .task-category {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--cat-color, var(--accent));
+      color: white;
+      font-weight: 500;
+    }
+
+    .task-age {
+      color: #f59e0b;
+      font-weight: 500;
+    }
+
+    .task-edit-input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: var(--bg-primary);
+      color: var(--text-primary);
     }
 
     .empty {
       padding: 40px 20px;
       text-align: center;
-      color: #9ca3af;
+      color: var(--text-secondary);
       font-size: 0.95rem;
+    }
+
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      padding: 12px 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast button {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
     }
 
     /* Pantalla de acceso */
@@ -200,29 +374,28 @@
 
     .access-screen h2 {
       font-size: 1.5rem;
-      color: #111827;
       margin-bottom: 12px;
     }
 
     .access-screen p {
-      color: #6b7280;
+      color: var(--text-secondary);
       margin-bottom: 24px;
       line-height: 1.5;
     }
 
     .access-screen .id-display {
-      background: #f3f4f6;
+      background: var(--bg-card);
       padding: 16px 24px;
       border-radius: 10px;
       font-family: monospace;
       font-size: 1.1rem;
-      color: #2563eb;
+      color: var(--accent);
       margin-bottom: 16px;
       word-break: break-all;
     }
 
     .access-screen .copy-btn {
-      background: #2563eb;
+      background: var(--accent);
       color: white;
       border: none;
       padding: 12px 24px;
@@ -231,12 +404,8 @@
       cursor: pointer;
     }
 
-    .access-screen .copy-btn:active {
-      background: #1d4ed8;
-    }
-
     .denied {
-      color: #ef4444;
+      color: var(--danger);
       font-size: 1.1rem;
       font-weight: 500;
     }
@@ -244,32 +413,31 @@
 </head>
 <body>
   <div class="container" id="app"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    // Sistema de ID secreto
+    const CATEGORIES = {
+      trabajo: { name: 'Trabajo', color: '#2563eb' },
+      casa: { name: 'Casa', color: '#10b981' },
+      congregacion: { name: 'Congregación', color: '#8b5cf6' },
+      familia: { name: 'Familia', color: '#f59e0b' }
+    };
+
     const MY_ID = localStorage.getItem("mi_id_secreto");
     const URL_ID = window.location.hash.slice(1);
-
     const app = document.getElementById("app");
 
-    // Primera vez: generar ID
     if (!MY_ID) {
       const newId = generateId();
       localStorage.setItem("mi_id_secreto", newId);
       window.location.hash = newId;
       showAccessScreen(newId);
-    } 
-    // No tiene ID en URL
-    else if (!URL_ID) {
+    } else if (!URL_ID) {
       window.location.hash = MY_ID;
       showMainApp();
-    } 
-    // ID incorrecto
-    else if (URL_ID !== MY_ID) {
+    } else if (URL_ID !== MY_ID) {
       showDenied();
-    } 
-    // ID correcto
-    else {
+    } else {
       showMainApp();
     }
 
@@ -286,7 +454,7 @@
           <div class="id-display">${id}</div>
           <p style="font-size: 0.875rem; margin-bottom: 20px;">
             Guarda esta URL para acceder:<br>
-            <strong style="color: #2563eb; word-break: break-all;">${url}</strong>
+            <strong style="color: var(--accent); word-break: break-all;">${url}</strong>
           </p>
           <button class="copy-btn" onclick="copyUrl('${url}')">Copiar URL</button>
         </div>
@@ -315,10 +483,29 @@
           <p class="subtitle">Organiza tu día</p>
         </header>
 
+        <div class="progress-bar">
+          <div class="progress-text">
+            <span id="progressText">0 de 0 completadas</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          </div>
+        </div>
+
         <section class="input-section">
           <div class="input-row">
-            <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" />
+            <input type="text" id="taskInput" placeholder="¿Qué necesitas hacer?" autofocus />
             <button class="add-btn" onclick="addTask()">+</button>
+          </div>
+          <div class="category-select" id="categorySelect">
+            ${Object.entries(CATEGORIES).map(([key, cat], i) => `
+              <button class="category-btn ${i === 0 ? 'active' : ''}" 
+                      data-category="${key}" 
+                      style="--cat-color: ${cat.color}">
+                ${cat.name}
+              </button>
+            `).join('')}
           </div>
         </section>
 
@@ -342,11 +529,17 @@
     function initApp() {
       let tasks = JSON.parse(localStorage.getItem("pendientes")) || [];
       let currentFilter = "all";
+      let selectedCategory = "trabajo";
 
       const taskInput = document.getElementById("taskInput");
       const taskList = document.getElementById("taskList");
       const pendingCount = document.getElementById("pendingCount");
       const completedCount = document.getElementById("completedCount");
+      const progressText = document.getElementById("progressText");
+      const progressPercent = document.getElementById("progressPercent");
+      const progressFill = document.getElementById("progressFill");
+
+      taskInput.focus();
 
       taskInput.addEventListener("keypress", (e) => {
         if (e.key === "Enter") addTask();
@@ -361,29 +554,89 @@
         });
       });
 
+      document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedCategory = btn.dataset.category;
+        });
+      });
+
       window.addTask = function() {
         const text = taskInput.value.trim();
         if (!text) return;
-        tasks.unshift({ id: Date.now(), text, completed: false });
+        const newTask = {
+          id: Date.now(),
+          text,
+          completed: false,
+          category: selectedCategory,
+          createdAt: new Date().toISOString()
+        };
+        tasks.unshift(newTask);
         taskInput.value = "";
         save();
         render();
+        taskList.scrollTop = 0;
       };
 
       window.toggleTask = function(id) {
         tasks = tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+        if (navigator.vibrate) navigator.vibrate(10);
         save();
         render();
       };
 
-      window.deleteTask = function(id) {
+      window.deleteTask = function(id, showUndo = true) {
+        const taskToDelete = tasks.find(t => t.id === id);
         tasks = tasks.filter(t => t.id !== id);
         save();
         render();
+        
+        if (showUndo && taskToDelete) {
+          showUndoToast(taskToDelete);
+        }
+      };
+
+      window.editTask = function(id) {
+        const task = tasks.find(t => t.id === id);
+        if (!task) return;
+        
+        const taskEl = document.querySelector(`[data-task-id="${id}"]`);
+        const textEl = taskEl.querySelector('.task-text');
+        
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'task-edit-input';
+        input.value = task.text;
+        
+        textEl.replaceWith(input);
+        input.focus();
+        input.select();
+
+        const saveEdit = () => {
+          const newText = input.value.trim();
+          if (newText && newText !== task.text) {
+            task.text = newText;
+            save();
+          }
+          render();
+        };
+
+        input.addEventListener('blur', saveEdit);
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') saveEdit();
+        });
       };
 
       function save() {
         localStorage.setItem("pendientes", JSON.stringify(tasks));
+      }
+
+      function getTaskAge(createdAt) {
+        const now = new Date();
+        const created = new Date(createdAt);
+        const diffDays = Math.floor((now - created) / (1000 * 60 * 60 * 24));
+        return diffDays;
       }
 
       function render() {
@@ -395,21 +648,107 @@
 
         const pending = tasks.filter(t => !t.completed).length;
         const completed = tasks.filter(t => t.completed).length;
+        const total = tasks.length;
+        const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
         pendingCount.textContent = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
         completedCount.textContent = `${completed} completado${completed !== 1 ? "s" : ""}`;
+        progressText.textContent = `${completed} de ${total} completadas`;
+        progressPercent.textContent = `${percent}%`;
+        progressFill.style.width = `${percent}%`;
 
         if (filtered.length === 0) {
-          taskList.innerHTML = `<div class="empty">No hay tareas</div>`;
+          taskList.innerHTML = `
+            <div class="empty">
+              <div class="empty-icon">📋</div>
+              <div>¡Día despejado! Agrega tu primera tarea</div>
+            </div>
+          `;
           return;
         }
 
-        taskList.innerHTML = filtered.map(t => `
-          <div class="task ${t.completed ? "completed" : ""}">
-            <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTask(${t.id})" />
-            <span class="task-text">${escapeHtml(t.text)}</span>
-            <button class="delete-btn" onclick="deleteTask(${t.id})">✕</button>
-          </div>
-        `).join("");
+        taskList.innerHTML = filtered.map(t => {
+          const age = getTaskAge(t.createdAt);
+          const isOld = age >= 3 && !t.completed;
+          const cat = CATEGORIES[t.category] || CATEGORIES.trabajo;
+          
+          return `
+            <div class="task-wrapper">
+              <div class="task-delete-bg">🗑️</div>
+              <div class="task ${t.completed ? 'completed' : ''} ${isOld ? 'old-task' : ''}" 
+                   data-task-id="${t.id}" 
+                   style="--cat-color: ${cat.color}">
+                <input type="checkbox" ${t.completed ? "checked" : ""} onchange="toggleTask(${t.id})" />
+                <div class="task-content">
+                  <div class="task-text" ondblclick="editTask(${t.id})">${escapeHtml(t.text)}</div>
+                  <div class="task-meta">
+                    <span class="task-category" style="background: ${cat.color}">${cat.name}</span>
+                    ${isOld ? `<span class="task-age">⚠️ ${age} días</span>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        initSwipe();
+      }
+
+      function initSwipe() {
+        document.querySelectorAll('.task').forEach(taskEl => {
+          let startX = 0;
+          let currentX = 0;
+          let isDragging = false;
+
+          taskEl.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+          });
+
+          taskEl.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX;
+            const diff = startX - currentX;
+            
+            if (diff > 0) {
+              taskEl.style.transform = `translateX(-${Math.min(diff, 80)}px)`;
+            }
+          });
+
+          taskEl.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            const diff = startX - currentX;
+            
+            if (diff > 60) {
+              const taskId = parseInt(taskEl.dataset.taskId);
+              deleteTask(taskId);
+            } else {
+              taskEl.style.transform = 'translateX(0)';
+            }
+            
+            isDragging = false;
+          });
+        });
+      }
+
+      function showUndoToast(deletedTask) {
+        const toast = document.getElementById('toast');
+        toast.innerHTML = `
+          <span>Tarea eliminada</span>
+          <button onclick="undoDelete()">Deshacer</button>
+        `;
+        toast.classList.add('show');
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+
+        window.undoDelete = function() {
+          tasks.unshift(deletedTask);
+          save();
+          render();
+          toast.classList.remove('show');
+        };
       }
 
       function escapeHtml(text) {
