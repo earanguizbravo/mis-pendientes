@@ -1,1341 +1,669 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>Mis Pendientes</title>
-  <link rel="manifest" href='data:application/manifest+json,{"name":"Mis Pendientes","short_name":"Pendientes","start_url":".","display":"standalone","background_color":"%23f5f7fa","theme_color":"%232563eb","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22%3E✓%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
-  <style>
-    :root {
-      --bg-primary: #f5f7fa;
-      --bg-card: #ffffff;
-      --bg-elevated: #ffffff;
-      --text-primary: #1f2937;
-      --text-secondary: #6b7280;
-      --text-tertiary: #9ca3af;
-      --border-color: #e5e7eb;
-      --accent: #2563eb;
-      --danger: #ef4444;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --urgent: #dc2626;
-      --whatsapp: #25D366;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
-      --input-height: 128px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-primary: #0f172a;
-        --bg-card: #1e293b;
-        --bg-elevated: #1e293b;
-        --text-primary: #f1f5f9;
-        --text-secondary: #94a3b8;
-        --text-tertiary: #64748b;
-        --border-color: #334155;
-        --accent: #3b82f6;
-        --danger: #f87171;
-        --success: #34d399;
-        --warning: #fbbf24;
-        --urgent: #f87171;
-        --whatsapp: #25D366;
-      }
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-touch-callout: none;
-    }
-
-    html, body {
-      overscroll-behavior-y: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding-top: calc(var(--safe-top) + 16px);
-      padding-bottom: calc(var(--safe-bottom) + var(--input-height) + 16px);
-      padding-left: calc(var(--safe-left) + 16px);
-      padding-right: calc(var(--safe-right) + 16px);
-      transition: background-color 0.3s, color 0.3s;
-      font-size: 16px;
-      line-height: 1.5;
-    }
-
-    .container { max-width: 540px; margin: 0 auto; }
-
-    header { margin-bottom: 20px; padding: 4px 0; }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 2px;
-    }
-
-    .subtitle { color: var(--text-secondary); font-size: 0.9rem; }
-
-    .progress-bar {
-      background: var(--bg-card);
-      padding: 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-
-    .progress-text {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-      font-weight: 500;
-    }
-
-    .progress-track {
-      height: 8px;
-      background: var(--border-color);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--success), #22c55e);
-      width: 0%;
-      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 4px;
-    }
-
-    /* ===== SECCIÓN HERRAMIENTAS ===== */
-    .tools-section {
-      background: var(--bg-card);
-      padding: 14px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-
-    .tools-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .tool-btn {
-      flex: 1;
-      padding: 14px;
-      border: 1.5px solid var(--border-color);
-      border-radius: 12px;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .tool-btn:active { transform: scale(0.97); opacity: 0.8; }
-
-    .tool-btn.export { border-color: var(--success); color: var(--success); }
-    .tool-btn.import { border-color: var(--accent); color: var(--accent); }
-
-    .whatsapp-btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      background: var(--whatsapp);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s;
-      min-height: 52px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(37, 211, 102, 0.25);
-    }
-
-    .whatsapp-btn:active { transform: scale(0.97); opacity: 0.9; }
-
-    .whatsapp-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-    }
-
-    .backup-info {
-      font-size: 0.75rem;
-      color: var(--text-tertiary);
-      text-align: center;
-      margin-top: 10px;
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .filters::-webkit-scrollbar { display: none; }
-
-    .filter-btn {
-      background: transparent;
-      border: 1.5px solid var(--border-color);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-      min-height: 44px;
-    }
-
-    .filter-btn:active { transform: scale(0.96); }
-
-    .filter-btn.active {
-      background-color: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .filter-btn.urgent-filter.active {
-      background-color: var(--urgent);
-      border-color: var(--urgent);
-    }
-
-    .stats {
-      display: flex;
-      justify-content: space-between;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      padding: 0 4px;
-      font-weight: 500;
-    }
-
-    .task-list {
-      background: var(--bg-card);
-      border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .task-wrapper { position: relative; overflow: hidden; }
-
-    .task-delete-bg {
-      position: absolute;
-      right: 0; top: 0; bottom: 0;
-      width: 100px;
-      background: var(--danger);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 1.5rem;
-    }
-
-    .task {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 18px 16px;
-      border-bottom: 1px solid var(--border-color);
-      background: var(--bg-card);
-      position: relative;
-      transform: translateX(0);
-      touch-action: pan-y;
-      will-change: transform;
-      min-height: 72px;
-    }
-
-    .task-wrapper:last-child .task { border-bottom: none; }
-
-    .task::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 5px;
-      background: var(--cat-color);
-    }
-
-    .task.urgent-task::before { background: var(--urgent); }
-    .task.old-task:not(.urgent-task)::before { background: var(--warning); }
-
-    .task.urgent-task {
-      background: color-mix(in srgb, var(--urgent) 7%, var(--bg-card));
-    }
-
-    .task input[type="checkbox"] {
-      width: 26px;
-      height: 26px;
-      accent-color: var(--accent);
-      flex-shrink: 0;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-
-    .task-content { flex: 1; min-width: 0; }
-
-    .task-text {
-      font-size: 1rem;
-      line-height: 1.4;
-      word-break: break-word;
-      color: var(--text-primary);
-    }
-
-    .task.urgent-task .task-text { font-weight: 600; }
-
-    .task.completed .task-text {
-      color: var(--text-tertiary);
-      text-decoration: line-through;
-      font-weight: normal;
-    }
-
-    .task-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 8px;
-      font-size: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .task-urgent-badge {
-      color: var(--urgent);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 6px;
-      background: color-mix(in srgb, var(--urgent) 12%, transparent);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .task-category {
-      padding: 3px 10px;
-      border-radius: 6px;
-      color: #fff;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-    }
-
-    .task-age { color: var(--warning); font-weight: 600; }
-
-    .task-edit-input {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid var(--accent);
-      border-radius: 10px;
-      font-size: 1rem;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      outline: none;
-    }
-
-    .empty {
-      padding: 48px 24px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    .empty-icon { font-size: 3rem; margin-bottom: 14px; }
-
-    /* ===== INPUT FIJO ABAJO ===== */
-    .input-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border-color);
-      padding: 12px 16px calc(var(--safe-bottom) + 12px);
-      padding-left: calc(var(--safe-left) + 16px);
-      padding-right: calc(var(--safe-right) + 16px);
-      z-index: 100;
-      box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
-      transition: transform 0.25s ease;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      max-width: 540px;
-      margin: 0 auto;
-    }
-
-    input[type="text"] {
-      flex: 1;
-      min-width: 0;
-      padding: 14px 16px;
-      border: 1.5px solid var(--border-color);
-      border-radius: 14px;
-      font-size: 1rem;
-      outline: none;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      transition: border-color 0.2s;
-      min-height: 48px;
-    }
-
-    input[type="text"]:focus { border-color: var(--accent); }
-
-    button.add-btn {
-      background-color: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      font-size: 1.5rem;
-      line-height: 1;
-      cursor: pointer;
-      width: 48px;
-      height: 48px;
-      flex-shrink: 0;
-      transition: transform 0.15s, opacity 0.15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    button.add-btn:active { transform: scale(0.92); opacity: 0.85; }
-
-    .options-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 540px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .options-row::-webkit-scrollbar { display: none; }
-
-    .urgent-toggle,
-    .category-btn {
-      background: transparent;
-      border: 1.5px solid var(--border-color);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-      min-height: 40px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .urgent-toggle:active,
-    .category-btn:active { transform: scale(0.95); }
-
-    .urgent-toggle.active {
-      border-color: var(--urgent);
-      background: var(--urgent);
-      color: #fff;
-    }
-
-    .category-btn.active {
-      border-color: var(--cat-color);
-      background: var(--cat-color);
-      color: #fff;
-    }
-
-.toast {
-  position: fixed;
-  bottom: calc(var(--safe-bottom) + var(--input-height) + 24px);
-  left: 50%;
-  transform: translateX(-50%) translateY(140px);
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  padding: 14px 20px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
-  z-index: 1000;
-  max-width: 90vw;
-  opacity: 0;              /* ← AGREGAR */
-  pointer-events: none;    /* ← AGREGAR */
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1422" media="(prefers-color-scheme: dark)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Mis Pendientes</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Mis Pendientes","short_name":"Pendientes","start_url":".","display":"standalone","background_color":"%23eef1f6","theme_color":"%232f5bea","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232f5bea%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22%3E✓%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}' />
+<style>
+:root{
+  --bg:#eef1f6;--card:#fff;--text:#18202f;--text2:#5d6a80;--text3:#94a0b4;--line:#e0e5ee;
+  --accent:#2f5bea;--danger:#e5484d;--ok:#16a870;--warn:#e08a00;--urgent:#d92d20;--wa:#1fa855;
+  --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);--bar:132px;
 }
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1422;--card:#182032;--text:#eef2f9;--text2:#9aa8c0;--text3:#66748d;--line:#26314a;
+  --accent:#6b8cff;--danger:#ff7b80;--ok:#3ddc97;--warn:#ffb340;--urgent:#ff7b72;--wa:#2fcf71;}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+body{background:var(--bg);color:var(--text);min-height:100dvh;font-size:16px;line-height:1.45;
+  padding:calc(var(--top) + 20px) 16px calc(var(--bot) + var(--bar) + 16px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{max-width:540px;margin:0 auto}
+button{font:inherit;cursor:pointer}
 
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;              /* ← AGREGAR */
-  pointer-events: auto;    /* ← AGREGAR */
+/* Cabecera con anillo de progreso */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.hello{font-size:.85rem;color:var(--text2);text-transform:capitalize}
+h1{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:2px 0 6px}
+.summary{font-size:.95rem;color:var(--text2)}
+.summary b{color:var(--text)}
+.ring{position:relative;width:76px;height:76px;flex-shrink:0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring .bg{stroke:var(--line)}
+.ring .fg{stroke:var(--ok);stroke-dasharray:201.06;stroke-dashoffset:201.06;transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:.95rem}
+
+/* Respaldo plegable */
+.tools{background:var(--card);border-radius:14px;margin-bottom:16px;border:1px solid var(--line)}
+.tools summary{list-style:none;padding:13px 16px;font-size:.9rem;font-weight:600;color:var(--text2);display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:48px}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"▾";transition:transform .2s}
+.tools[open] summary::after{transform:rotate(180deg)}
+.tools-body{padding:0 16px 16px}
+.tools-row{display:flex;gap:10px;margin-bottom:10px}
+.tool-btn{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-weight:600;font-size:.88rem}
+.tool-btn:active,.wa-btn:active{transform:scale(.97)}
+.wa-btn{width:100%;min-height:48px;border:none;border-radius:12px;background:var(--wa);color:#fff;font-weight:700;font-size:.95rem}
+.backup-info{font-size:.78rem;color:var(--text3);text-align:center;margin-top:10px}
+.backup-info.warn{color:var(--warn);font-weight:600}
+
+/* Filtros */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.filter-btn{border:1.5px solid var(--line);background:transparent;color:var(--text2);padding:9px 16px;border-radius:999px;font-size:.88rem;font-weight:600;white-space:nowrap;min-height:42px}
+.filter-btn.active{background:var(--text);border-color:var(--text);color:var(--bg)}
+.filter-btn.urgent-filter.active{background:var(--urgent);border-color:var(--urgent);color:#fff}
+.stats{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--text2);margin:0 4px 10px;font-weight:500}
+.link-btn{background:none;border:none;color:var(--accent);font-weight:600;font-size:.82rem;padding:6px 4px}
+
+/* Tareas */
+.task-list{display:grid;gap:8px}
+.task-wrapper{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:var(--danger)}
+.task-delete-bg{position:absolute;right:0;top:0;bottom:0;width:100px;display:grid;place-items:center;color:#fff;font-size:1.4rem}
+.task{display:flex;align-items:center;gap:12px;padding:14px 8px 14px 16px;background:var(--card);position:relative;min-height:68px;touch-action:pan-y;will-change:transform}
+.task::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--cat-color)}
+.task.urgent-task::before{background:var(--urgent)}
+.task.old-task:not(.urgent-task)::before{background:var(--warn)}
+.task.urgent-task{background:color-mix(in srgb,var(--urgent) 7%,var(--card))}
+.task input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--text3);flex-shrink:0;cursor:pointer;display:grid;place-items:center;transition:all .15s}
+.task input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+.task input[type=checkbox]:checked::after{content:"✓";color:#fff;font-size:.95rem;font-weight:800}
+.task-content{flex:1;min-width:0}
+.task-text{word-break:break-word}
+.task.urgent-task .task-text{font-weight:600}
+.task.completed{opacity:.6}
+.task.completed .task-text{text-decoration:line-through;color:var(--text3);font-weight:400}
+.task-meta{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.74rem;flex-wrap:wrap}
+.chip{padding:2px 9px;border-radius:999px;font-weight:600;color:var(--cat-color);background:color-mix(in srgb,var(--cat-color) 14%,transparent)}
+.badge-urgent{color:var(--urgent);font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--urgent) 12%,transparent);cursor:pointer}
+.task-age{color:var(--warn);font-weight:600}
+.task-del{background:none;border:none;color:var(--text3);width:40px;height:40px;border-radius:10px;font-size:1rem;flex-shrink:0}
+.task-del:hover{color:var(--danger)}
+.task-edit-input{width:100%;padding:10px 12px;border:2px solid var(--accent);border-radius:10px;font-size:1rem;background:var(--bg);color:var(--text);outline:none}
+.empty{padding:44px 24px;text-align:center;color:var(--text2);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+.empty-icon{font-size:2.6rem;margin-bottom:10px}
+.hint{text-align:center;color:var(--text3);font-size:.76rem;margin:18px 0}
+
+/* Barra de entrada */
+.input-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--card);border-top:1px solid var(--line);
+  padding:12px calc(16px + env(safe-area-inset-right,0px)) calc(var(--bot) + 12px) calc(16px + env(safe-area-inset-left,0px));
+  box-shadow:0 -6px 20px rgba(10,20,40,.07)}
+.input-row,.options-row{max-width:540px;margin:0 auto}
+.input-row{display:flex;gap:10px}
+input[type=text]{flex:1;min-width:0;min-height:48px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font-size:1rem;outline:none}
+input[type=text]:focus{border-color:var(--accent)}
+.add-btn{width:48px;height:48px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:1.6rem;line-height:1;flex-shrink:0}
+.add-btn:active{transform:scale(.92)}
+.options-row{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.options-row::-webkit-scrollbar{display:none}
+.urgent-toggle,.category-btn{border:1.5px solid var(--line);background:transparent;color:var(--text2);padding:7px 14px;border-radius:999px;font-size:.84rem;font-weight:600;white-space:nowrap;min-height:38px}
+.urgent-toggle.active{background:var(--urgent);border-color:var(--urgent);color:#fff}
+.category-btn.active{background:var(--cat-color);border-color:var(--cat-color);color:#fff}
+
+/* Toast y modal */
+.toast{position:fixed;left:50%;bottom:calc(var(--bot) + var(--bar) + 20px);transform:translate(-50%,160px);background:var(--text);color:var(--bg);padding:12px 18px;border-radius:14px;display:flex;align-items:center;gap:14px;font-size:.9rem;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:1000;max-width:90vw}
+.toast.show{transform:translate(-50%,0)}
+.toast button{background:none;border:none;color:var(--accent);font-weight:700;padding:4px 8px;filter:brightness(1.3)}
+.modal-overlay{position:fixed;inset:0;background:rgba(5,10,20,.55);display:grid;place-items:center;z-index:2000;padding:20px}
+.modal{background:var(--card);border-radius:18px;padding:24px;max-width:400px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal h3{font-size:1.15rem;margin-bottom:8px}
+.modal p{color:var(--text2);margin-bottom:20px}
+.modal-buttons{display:flex;gap:10px}
+.modal-btn{flex:1;min-height:48px;border-radius:12px;border:none;font-weight:600}
+.modal-btn.cancel{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.modal-btn.confirm{background:var(--accent);color:#fff}
+
+/* Pantallas de acceso */
+.access-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100dvh - 40px);text-align:center;padding:20px}
+.access-screen h2{font-size:1.7rem;margin-bottom:12px}
+.access-screen p{color:var(--text2);margin-bottom:18px}
+.id-display{background:var(--card);padding:16px 20px;border-radius:12px;font-family:ui-monospace,monospace;color:var(--accent);margin-bottom:16px;word-break:break-all;border:1.5px dashed var(--line)}
+.copy-btn{background:var(--accent);color:#fff;border:none;padding:15px 30px;border-radius:14px;font-weight:600;min-height:52px}
+.denied{color:var(--danger);font-weight:600}
+
+@media (min-width:640px){
+  body{padding-bottom:40px}
+  .input-bar{position:static;background:transparent;border:none;box-shadow:none;padding:0;margin-top:16px}
+  .toast{bottom:24px}
 }
-
-    .toast button {
-      background: transparent;
-      border: none;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-      padding: 20px;
-      animation: fadeIn 0.2s;
-    }
-
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    .modal {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 400px;
-      width: 100%;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      animation: slideUp 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-    .modal h3 { font-size: 1.2rem; margin-bottom: 12px; color: var(--text-primary); font-weight: 700; }
-    .modal p { color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5; }
-    .modal-buttons { display: flex; gap: 10px; }
-
-    .modal-btn {
-      flex: 1;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 48px;
-    }
-
-    .modal-btn.cancel {
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      border: 1.5px solid var(--border-color);
-    }
-
-    .modal-btn.confirm { background: var(--accent); color: #fff; }
-
-    .access-screen {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: calc(100dvh - 40px);
-      text-align: center;
-      padding: 20px;
-    }
-
-    .access-screen h2 { font-size: 1.75rem; margin-bottom: 12px; font-weight: 700; }
-
-    .access-screen p {
-      color: var(--text-secondary);
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .id-display {
-      background: var(--bg-card);
-      padding: 16px 20px;
-      border-radius: 12px;
-      font-family: ui-monospace, monospace;
-      font-size: 1rem;
-      color: var(--accent);
-      margin-bottom: 16px;
-      word-break: break-all;
-      border: 1.5px dashed var(--border-color);
-    }
-
-    .copy-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 16px 32px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 52px;
-    }
-
-    .denied { color: var(--danger); font-weight: 600; }
-
-    .hint {
-      text-align: center;
-      color: var(--text-tertiary);
-      font-size: 0.75rem;
-      margin: 16px 0 24px;
-    }
-
-    @media (min-width: 640px) {
-      body { padding-bottom: 40px; }
-      .input-bar {
-        position: static;
-        background: transparent;
-        border-top: none;
-        box-shadow: none;
-        padding: 0;
-        margin-bottom: 20px;
-      }
-    }
-  </style>
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <div class="container" id="app"></div>
-  <div class="toast" id="toast"></div>
+<div class="container" id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const CATEGORIES = {
-      trabajo:      { name: 'Trabajo',      color: '#2563eb', emoji: '💼' },
-      casa:         { name: 'Casa',         color: '#10b981', emoji: '🏠' },
-      congregacion: { name: 'Congregación', color: '#8b5cf6', emoji: '⛪' },
-      familia:      { name: 'Familia',      color: '#f59e0b', emoji: '👨‍👩‍👧' }
+<script>
+const CATEGORIES = {
+  trabajo:      { name: 'Trabajo',      color: '#2f5bea', emoji: '💼' },
+  casa:         { name: 'Casa',         color: '#16a870', emoji: '🏠' },
+  congregacion: { name: 'Congregación', color: '#8a5cf6', emoji: '⛪' },
+  familia:      { name: 'Familia',      color: '#e08a00', emoji: '👨‍👩‍👧' }
+};
+const WHATSAPP_NUMBER = "56945721263";
+
+const MY_ID  = localStorage.getItem("mi_id_secreto");
+const URL_ID = window.location.hash.slice(1);
+const app = document.getElementById("app");
+
+if (!MY_ID) {
+  const newId = generateId();
+  localStorage.setItem("mi_id_secreto", newId);
+  window.location.hash = newId;
+  showAccessScreen(newId);
+} else if (!URL_ID) {
+  window.location.hash = MY_ID;
+  showMainApp();
+} else if (URL_ID !== MY_ID) {
+  showDenied();
+} else {
+  showMainApp();
+}
+
+function generateId() {
+  return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+}
+
+function showAccessScreen(id) {
+  const url = location.origin + location.pathname + "#" + id;
+  app.innerHTML = `
+    <div class="access-screen">
+      <h2>¡Bienvenido!</h2>
+      <p>Tu ID secreto es:</p>
+      <div class="id-display">${id}</div>
+      <p style="font-size:.875rem">Guarda esta URL en tus favoritos:<br>
+        <strong style="color:var(--accent);word-break:break-all">${url}</strong></p>
+      <button class="copy-btn" id="copyBtn">Copiar URL</button>
+      <p style="margin-top:20px"><button class="link-btn" id="goBtn">Empezar a usar la app</button></p>
+    </div>`;
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); document.getElementById("copyBtn").textContent = "¡Copiada!"; }
+    catch { prompt("Copia tu URL:", url); }
+  });
+  document.getElementById("goBtn").addEventListener("click", showMainApp);
+}
+
+function showDenied() {
+  app.innerHTML = `<div class="access-screen"><h2>Acceso denegado</h2><p class="denied">Esta URL no corresponde a tu ID</p></div>`;
+}
+
+function showMainApp() {
+  const today = new Date().toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+  app.innerHTML = `
+    <header>
+      <div>
+        <div class="hello">${today}</div>
+        <h1>Mis Pendientes</h1>
+        <div class="summary" id="summary"></div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 76 76"><circle class="bg" cx="38" cy="38" r="32"/><circle class="fg" id="ringFill" cx="38" cy="38" r="32"/></svg>
+        <span id="progressPercent">0%</span>
+      </div>
+    </header>
+
+    <details class="tools">
+      <summary>Respaldo y compartir</summary>
+      <div class="tools-body">
+        <div class="tools-row">
+          <button class="tool-btn" id="exportBtn">⬇️ Exportar</button>
+          <button class="tool-btn" id="importBtn">⬆️ Importar</button>
+        </div>
+        <button class="wa-btn" id="whatsappBtn">💬 Enviar pendientes por WhatsApp</button>
+        <div class="backup-info" id="backupInfo"></div>
+      </div>
+    </details>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn urgent-filter" data-filter="urgent">⭐ Urgentes</button>
+      <button class="filter-btn" data-filter="pending">Pendientes</button>
+      <button class="filter-btn" data-filter="completed">Completados</button>
+    </div>
+
+    <div class="stats">
+      <span id="pendingCount"></span>
+      <button class="link-btn" id="clearDone">Limpiar completadas</button>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+    <p class="hint">Doble toque para editar · Desliza a la izquierda para eliminar</p>
+
+    <div class="input-bar">
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="Nueva tarea…" autocomplete="off" enterkeyhint="done" />
+        <button class="add-btn" id="addBtn" aria-label="Agregar tarea">+</button>
+      </div>
+      <div class="options-row">
+        <button class="urgent-toggle" id="urgentToggle" aria-pressed="false">⭐ Urgente</button>
+        ${Object.entries(CATEGORIES).map(([k, c]) =>
+          `<button class="category-btn" data-category="${k}" style="--cat-color:${c.color}">${c.emoji} ${c.name}</button>`).join('')}
+      </div>
+    </div>`;
+  initApp();
+}
+
+function initApp() {
+  const STORAGE_KEY = "pendientes";
+  let tasks = load();
+  let currentFilter = "all";
+  let selectedCategory = localStorage.getItem("ultima_categoria");
+  if (!CATEGORIES[selectedCategory]) selectedCategory = "trabajo";
+  let isUrgent = false, editingId = null, undoTimer = null, toastTimer = null;
+
+  const $ = id => document.getElementById(id);
+  const taskInput = $("taskInput"), taskList = $("taskList"), toast = $("toast"),
+        urgentToggle = $("urgentToggle"), backupInfo = $("backupInfo");
+
+  updateBackupInfo();
+
+  urgentToggle.addEventListener("click", () => {
+    isUrgent = !isUrgent;
+    urgentToggle.classList.toggle("active", isUrgent);
+    urgentToggle.setAttribute("aria-pressed", isUrgent);
+    vib(8);
+  });
+
+  document.querySelectorAll(".category-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.category === selectedCategory);
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCategory = btn.dataset.category;
+      localStorage.setItem("ultima_categoria", selectedCategory);
+      vib(5);
+    });
+  });
+
+  $("addBtn").addEventListener("click", addTask);
+  taskInput.addEventListener("keydown", e => { if (e.key === "Enter") addTask(); });
+  $("exportBtn").addEventListener("click", exportTasks);
+  $("importBtn").addEventListener("click", importTasks);
+  $("whatsappBtn").addEventListener("click", sendWhatsApp);
+
+  $("clearDone").addEventListener("click", () => {
+    const n = tasks.filter(t => t.completed).length;
+    if (!n) return showToast("No hay tareas completadas");
+    showModal("Limpiar completadas", `Se eliminarán ${n} tarea${n !== 1 ? "s" : ""} completada${n !== 1 ? "s" : ""}.`, () => {
+      tasks = tasks.filter(t => !t.completed);
+      save(); render();
+    });
+  });
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      render(); vib(5);
+    });
+  });
+
+  function vib(ms) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+  function normalize(t) {
+    return {
+      ...t,
+      category: CATEGORIES[t.category] ? t.category : 'trabajo',
+      createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString(),
+      urgent: !!t.urgent,
+      completed: !!t.completed
     };
-
-    const WHATSAPP_NUMBER = "56945721263";
-
-    const MY_ID  = localStorage.getItem("mi_id_secreto");
-    const URL_ID = window.location.hash.slice(1);
-    const app = document.getElementById("app");
-
-    if (!MY_ID) {
-      const newId = generateId();
-      localStorage.setItem("mi_id_secreto", newId);
-      window.location.hash = newId;
-      showAccessScreen(newId);
-    } else if (!URL_ID) {
-      window.location.hash = MY_ID;
-      showMainApp();
-    } else if (URL_ID !== MY_ID) {
-      showDenied();
-    } else {
-      showMainApp();
-    }
-
-    function generateId() {
-      return Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
-    }
-
-    function showAccessScreen(id) {
-      const url = window.location.origin + window.location.pathname + "#" + id;
-      app.innerHTML = `
-        <div class="access-screen">
-          <h2>¡Bienvenido!</h2>
-          <p>Tu ID secreto es:</p>
-          <div class="id-display">${id}</div>
-          <p style="font-size:0.875rem">
-            Guarda esta URL en tus favoritos:<br>
-            <strong style="color:var(--accent);word-break:break-all">${url}</strong>
-          </p>
-          <button class="copy-btn" id="copyBtn">Copiar URL</button>
-        </div>
-      `;
-      document.getElementById("copyBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(url);
-          document.getElementById("copyBtn").textContent = "¡Copiada!";
-        } catch {
-          prompt("Copia tu URL:", url);
-        }
-      });
-    }
-
-    function showDenied() {
-      app.innerHTML = `
-        <div class="access-screen">
-          <h2>Acceso denegado</h2>
-          <p class="denied">No tienes permiso para acceder</p>
-        </div>
-      `;
-    }
-
-    function showMainApp() {
-      app.innerHTML = `
-        <header>
-          <h1>Mis Pendientes</h1>
-          <p class="subtitle">Organiza tu día</p>
-        </header>
-
-        <div class="progress-bar">
-          <div class="progress-text">
-            <span id="progressText">0 de 0 completadas</span>
-            <span id="progressPercent">0%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-
-        <div class="tools-section">
-          <div class="tools-row">
-            <button class="tool-btn export" id="exportBtn">⬇️ Exportar</button>
-            <button class="tool-btn import" id="importBtn">⬆️ Importar</button>
-          </div>
-          <button class="whatsapp-btn" id="whatsappBtn">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            Enviar pendientes por WhatsApp
-          </button>
-          <div class="backup-info" id="backupInfo">Último respaldo: nunca</div>
-        </div>
-
-        <div class="filters">
-          <button class="filter-btn active" data-filter="all">Todos</button>
-          <button class="filter-btn urgent-filter" data-filter="urgent">⭐ Urgentes</button>
-          <button class="filter-btn" data-filter="pending">Pendientes</button>
-          <button class="filter-btn" data-filter="completed">Completados</button>
-        </div>
-
-        <div class="stats">
-          <span id="pendingCount">0 pendientes</span>
-          <span id="completedCount">0 completados</span>
-        </div>
-
-        <div class="task-list" id="taskList"></div>
-
-        <p class="hint">Doble tap para editar · Desliza a la izquierda para eliminar</p>
-
-        <div class="input-bar">
-          <div class="input-row">
-            <input type="text" id="taskInput" placeholder="Nueva tarea..." autocomplete="off" />
-            <button class="add-btn" id="addBtn" aria-label="Agregar">+</button>
-          </div>
-          <div class="options-row">
-            <button class="urgent-toggle" id="urgentToggle">⭐ Urgente</button>
-            ${Object.entries(CATEGORIES).map(([key, cat], i) => `
-              <button class="category-btn ${i === 0 ? 'active' : ''}"
-                      data-category="${key}"
-                      style="--cat-color:${cat.color}">${cat.emoji} ${cat.name}</button>
-            `).join('')}
-          </div>
-        </div>
-      `;
-      initApp();
-    }
-
-    function initApp() {
-      const STORAGE_KEY = "pendientes";
-      let tasks = load();
-      let currentFilter = "all";
-      let selectedCategory = localStorage.getItem("ultima_categoria") || "trabajo";
-      let isUrgent = false;
-      let editingId = null;
-      let undoTimer = null;
-
-      const taskInput       = document.getElementById("taskInput");
-      const taskList        = document.getElementById("taskList");
-      const pendingCount    = document.getElementById("pendingCount");
-      const completedCount  = document.getElementById("completedCount");
-      const progressText    = document.getElementById("progressText");
-      const progressPercent = document.getElementById("progressPercent");
-      const progressFill    = document.getElementById("progressFill");
-      const toast           = document.getElementById("toast");
-      const backupInfo      = document.getElementById("backupInfo");
-      const urgentToggle    = document.getElementById("urgentToggle");
-      const inputBar        = document.querySelector('.input-bar');
-
-      updateBackupInfo();
-
-      let lastScroll = 0;
-      window.addEventListener('scroll', () => {
-        const current = window.scrollY;
-        if (current > lastScroll && current > 100) {
-          inputBar.style.transform = 'translateY(100%)';
-        } else {
-          inputBar.style.transform = 'translateY(0)';
-        }
-        lastScroll = current;
-      }, { passive: true });
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => {
-          const diff = window.innerHeight - window.visualViewport.height;
-          if (diff > 100) {
-            inputBar.style.position = 'absolute';
-            inputBar.style.bottom = '0';
-          } else {
-            inputBar.style.position = 'fixed';
-          }
-        });
-      }
-
-      urgentToggle.addEventListener("click", () => {
-        isUrgent = !isUrgent;
-        urgentToggle.classList.toggle("active", isUrgent);
-        if (navigator.vibrate) navigator.vibrate(8);
-      });
-
-      document.querySelectorAll(".category-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.category === selectedCategory);
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedCategory = btn.dataset.category;
-          localStorage.setItem("ultima_categoria", selectedCategory);
-          if (navigator.vibrate) navigator.vibrate(5);
-        });
-      });
-
-      document.getElementById("addBtn").addEventListener("click", addTask);
-      taskInput.addEventListener("keydown", e => { if (e.key === "Enter") addTask(); });
-
-      document.getElementById("exportBtn").addEventListener("click", exportTasks);
-      document.getElementById("importBtn").addEventListener("click", importTasks);
-      document.getElementById("whatsappBtn").addEventListener("click", sendWhatsApp);
-
-      document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentFilter = btn.dataset.filter;
-          render();
-          if (navigator.vibrate) navigator.vibrate(5);
-        });
-      });
-
-      function load() {
-        let data = [];
-        try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { data = []; }
-        return data.map(t => ({
-          ...t,
-          category: CATEGORIES[t.category] ? t.category : 'trabajo',
-          createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString(),
-          urgent: !!t.urgent
-        }));
-      }
-
-      function save() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-      }
-
-      function addTask() {
-        const text = taskInput.value.trim();
-        if (!text) { taskInput.focus(); return; }
-        tasks.unshift({
-          id: Date.now(),
-          text,
-          completed: false,
-          category: selectedCategory,
-          urgent: isUrgent,
-          createdAt: new Date().toISOString()
-        });
-        taskInput.value = "";
-        isUrgent = false;
-        urgentToggle.classList.remove("active");
-        save();
-        render();
-        if (navigator.vibrate) navigator.vibrate(10);
-        taskInput.focus();
-      }
-
-      function toggleTask(id) {
-        const t = tasks.find(t => t.id === id);
-        if (!t) return;
-        t.completed = !t.completed;
-        if (navigator.vibrate) navigator.vibrate(t.completed ? 15 : 8);
-        save();
-        render();
-      }
-
-      function toggleUrgent(id) {
-        const t = tasks.find(t => t.id === id);
-        if (!t) return;
-        t.urgent = !t.urgent;
-        if (navigator.vibrate) navigator.vibrate(8);
-        save();
-        render();
-      }
-
-      function deleteTask(id) {
-        const index = tasks.findIndex(t => t.id === id);
-        if (index === -1) return;
-        const [removed] = tasks.splice(index, 1);
-        save();
-        render();
-        showUndoToast(removed, index);
-      }
-
-      function startEdit(id) {
-        if (editingId !== null) return;
-        const task = tasks.find(t => t.id === id);
-        const taskEl = document.querySelector(`[data-task-id="${id}"]`);
-        if (!task || !taskEl) return;
-        const textEl = taskEl.querySelector('.task-text');
-        if (!textEl) return;
-
-        editingId = id;
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.className = 'task-edit-input';
-        input.value = task.text;
-        textEl.replaceWith(input);
-        input.focus();
-        input.setSelectionRange(input.value.length, input.value.length);
-
-        let closed = false;
-        const finish = (commit) => {
-          if (closed) return;
-          closed = true;
-          const newText = input.value.trim();
-          if (commit && newText) { task.text = newText; save(); }
-          editingId = null;
-          render();
-        };
-
-        input.addEventListener('blur', () => finish(true));
-        input.addEventListener('keydown', e => {
-          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
-          if (e.key === 'Escape') { e.preventDefault(); finish(false); }
-        });
-      }
-
-      function showUndoToast(deletedTask, index) {
-        clearTimeout(undoTimer);
-        toast.innerHTML = `<span>Tarea eliminada</span><button id="undoBtn">Deshacer</button>`;
-        toast.classList.add('show');
-
-        document.getElementById("undoBtn").addEventListener("click", () => {
-          tasks.splice(Math.min(index, tasks.length), 0, deletedTask);
-          save();
-          render();
-          hideToast();
-        });
-
-        undoTimer = setTimeout(hideToast, 4000);
-      }
-
-      function hideToast() {
-        clearTimeout(undoTimer);
-        toast.classList.remove('show');
-      }
-
-      function showToast(message, duration = 3000) {
-        toast.innerHTML = `<span>${message}</span>`;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), duration);
-      }
-
-      function showModal(title, message, onConfirm) {
-        const overlay = document.createElement('div');
-        overlay.className = 'modal-overlay';
-        overlay.innerHTML = `
-          <div class="modal">
-            <h3>${title}</h3>
-            <p>${message}</p>
-            <div class="modal-buttons">
-              <button class="modal-btn cancel">Cancelar</button>
-              <button class="modal-btn confirm">Confirmar</button>
-            </div>
-          </div>
-        `;
-        document.body.appendChild(overlay);
-
-        const cancel = () => document.body.removeChild(overlay);
-        overlay.querySelector('.cancel').addEventListener('click', cancel);
-        overlay.querySelector('.confirm').addEventListener('click', () => {
-          cancel();
-          onConfirm();
-        });
-      }
-
-      function exportTasks() {
-        if (tasks.length === 0) {
-          showToast("No hay tareas para exportar");
-          return;
-        }
-
-        const data = {
-          version: 2,
-          exportDate: new Date().toISOString(),
-          tasks: tasks
-        };
-
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        const date = new Date().toISOString().split('T')[0];
-        a.href = url;
-        a.download = `pendientes-${date}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        localStorage.setItem("ultimo_respaldo", new Date().toISOString());
-        updateBackupInfo();
-        showToast(`✓ ${tasks.length} tareas exportadas`);
-      }
-
-      function importTasks() {
-        showModal(
-          "Importar tareas",
-          "Esto reemplazará todas tus tareas actuales. ¿Deseas continuar?",
-          () => {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = 'application/json';
-            input.addEventListener('change', (e) => {
-              const file = e.target.files[0];
-              if (!file) return;
-
-              const reader = new FileReader();
-              reader.onload = (event) => {
-                try {
-                  const data = JSON.parse(event.target.result);
-                  if (!data.tasks || !Array.isArray(data.tasks)) {
-                    throw new Error("Formato inválido");
-                  }
-
-                  tasks = data.tasks.map(t => ({
-                    ...t,
-                    category: CATEGORIES[t.category] ? t.category : 'trabajo',
-                    createdAt: t.createdAt || new Date(t.id || Date.now()).toISOString(),
-                    urgent: !!t.urgent
-                  }));
-                  save();
-                  render();
-                  showToast(`✓ ${tasks.length} tareas importadas`);
-                } catch (err) {
-                  showToast("❌ Error al importar archivo");
-                }
-              };
-              reader.readAsText(file);
-            });
-            input.click();
-          }
-        );
-      }
-
-      /* ===== WHATSAPP ===== */
-      function sendWhatsApp() {
-        if (tasks.length === 0) {
-          showToast("No hay tareas para enviar");
-          return;
-        }
-
-        const now = new Date();
-        const dateStr = now.toLocaleDateString('es-CL', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long'
-        });
-
-        const pending = tasks.filter(t => !t.completed);
-        const completed = tasks.filter(t => t.completed);
-        const urgent = pending.filter(t => t.urgent);
-        const nonUrgent = pending.filter(t => !t.urgent);
-
-        let msg = `📋 *MIS PENDIENTES*\n`;
-        msg += `📅 ${dateStr}\n\n`;
-
-        // Urgentes primero
-        if (urgent.length > 0) {
-          msg += `🔴 *URGENTES (${urgent.length})*\n`;
-          urgent.forEach(t => {
-            const cat = CATEGORIES[t.category];
-            msg += `⭐ ${t.text} _(${cat.name})_\n`;
-          });
-          msg += `\n`;
-        }
-
-        // Agrupar no urgentes por categoría
-        const byCategory = {};
-        nonUrgent.forEach(t => {
-          if (!byCategory[t.category]) byCategory[t.category] = [];
-          byCategory[t.category].push(t);
-        });
-
-        for (const [catKey, catTasks] of Object.entries(byCategory)) {
-          const cat = CATEGORIES[catKey];
-          msg += `${cat.emoji} *${cat.name.toUpperCase()} (${catTasks.length})*\n`;
-          catTasks.forEach(t => {
-            const age = daysOld(t.createdAt);
-            const ageTag = age >= 3 ? ` ⚠️${age}d` : '';
-            msg += `• ${t.text}${ageTag}\n`;
-          });
-          msg += `\n`;
-        }
-
-        // Completadas (máximo 10)
-        if (completed.length > 0) {
-          msg += `✅ *COMPLETADAS (${completed.length})*\n`;
-          completed.slice(0, 10).forEach(t => {
-            msg += `✓ ${t.text}\n`;
-          });
-          if (completed.length > 10) {
-            msg += `_...y ${completed.length - 10} más_\n`;
-          }
-          msg += `\n`;
-        }
-
-        msg += `━━━━━━━━━━━━━━━\n`;
-        msg += `📊 Total: ${tasks.length} | ✅ ${completed.length} | ⏳ ${pending.length}`;
-        if (urgent.length > 0) msg += ` | 🔴 ${urgent.length} urgentes`;
-
-        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-        window.open(url, '_blank');
-        showToast("Abriendo WhatsApp...");
-      }
-
-      function updateBackupInfo() {
-        const lastBackup = localStorage.getItem("ultimo_respaldo");
-        if (lastBackup) {
-          const date = new Date(lastBackup);
-          const now = new Date();
-          const diffMs = now - date;
-          const diffMins = Math.floor(diffMs / 60000);
-          const diffHours = Math.floor(diffMs / 3600000);
-          const diffDays = Math.floor(diffMs / 86400000);
-
-          let timeAgo;
-          if (diffMins < 1) timeAgo = "hace un momento";
-          else if (diffMins < 60) timeAgo = `hace ${diffMins} min`;
-          else if (diffHours < 24) timeAgo = `hace ${diffHours}h`;
-          else if (diffDays < 7) timeAgo = `hace ${diffDays} día${diffDays !== 1 ? 's' : ''}`;
-          else timeAgo = date.toLocaleDateString('es-CL');
-
-          backupInfo.textContent = `Último respaldo: ${timeAgo}`;
-        } else {
-          backupInfo.textContent = "Último respaldo: nunca";
-        }
-      }
-
-      function daysOld(createdAt) {
-        const diff = Date.now() - new Date(createdAt).getTime();
-        return Math.floor(diff / 86400000);
-      }
-
-      function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-      }
-
-      function sortTasks(arr) {
-        return [...arr].sort((a, b) => {
-          if (a.urgent && !b.urgent) return -1;
-          if (!a.urgent && b.urgent) return 1;
-          return b.id - a.id;
-        });
-      }
-
-      function render() {
-        let filtered = tasks;
-        if (currentFilter === "pending")   filtered = tasks.filter(t => !t.completed);
-        else if (currentFilter === "completed") filtered = tasks.filter(t => t.completed);
-        else if (currentFilter === "urgent") filtered = tasks.filter(t => t.urgent);
-
-        filtered = sortTasks(filtered);
-
-        const completed = tasks.filter(t => t.completed).length;
-        const pending = tasks.length - completed;
-        const percent = tasks.length ? Math.round((completed / tasks.length) * 100) : 0;
-
-        pendingCount.textContent   = `${pending} pendiente${pending !== 1 ? "s" : ""}`;
-        completedCount.textContent = `${completed} completada${completed !== 1 ? "s" : ""}`;
-        progressText.textContent   = `${completed} de ${tasks.length} completadas`;
-        progressPercent.textContent = `${percent}%`;
-        progressFill.style.width   = `${percent}%`;
-
-        if (!filtered.length) {
-          let msg, icon = '📋';
-          if (currentFilter === "completed") msg = "Aún no completas ninguna tarea";
-          else if (currentFilter === "pending") { msg = "¡Todo al día!"; icon = "🎉"; }
-          else if (currentFilter === "urgent") { msg = "No hay tareas urgentes"; icon = "⭐"; }
-          else msg = "¡Día despejado! Agrega tu primera tarea";
-          taskList.innerHTML = `
-            <div class="empty">
-              <div class="empty-icon">${icon}</div>
-              <div>${msg}</div>
-            </div>`;
-          return;
-        }
-
-        taskList.innerHTML = filtered.map(t => {
-          const age = daysOld(t.createdAt);
-          const isOld = age >= 3 && !t.completed;
-          const cat = CATEGORIES[t.category] || CATEGORIES.trabajo;
-          const classes = [
-            'task',
-            t.completed ? 'completed' : '',
-            t.urgent ? 'urgent-task' : '',
-            isOld && !t.urgent ? 'old-task' : ''
-          ].filter(Boolean).join(' ');
-
-          return `
-            <div class="task-wrapper">
-              <div class="task-delete-bg">🗑️</div>
-              <div class="${classes}" data-task-id="${t.id}" style="--cat-color:${cat.color}">
-                <input type="checkbox" ${t.completed ? "checked" : ""} data-role="check" />
-                <div class="task-content">
-                  <div class="task-text" data-role="text">${escapeHtml(t.text)}</div>
-                  <div class="task-meta">
-                    ${t.urgent ? `<span class="task-urgent-badge" data-role="urgent-toggle">⭐ Urgente</span>` : ''}
-                    <span class="task-category" style="background:${cat.color}">${cat.emoji} ${cat.name}</span>
-                    ${isOld && !t.urgent ? `<span class="task-age">⚠️ ${age}d</span>` : ''}
-                  </div>
-                </div>
-              </div>
-            </div>`;
-        }).join("");
-
-        bindTaskEvents();
-      }
-
-      function bindTaskEvents() {
-        document.querySelectorAll('.task').forEach(taskEl => {
-          const id = Number(taskEl.dataset.taskId);
-
-          const check = taskEl.querySelector('[data-role="check"]');
-          check.addEventListener('change', () => toggleTask(id));
-
-          const urgentBadge = taskEl.querySelector('[data-role="urgent-toggle"]');
-          if (urgentBadge) {
-            urgentBadge.addEventListener('click', (e) => {
-              e.stopPropagation();
-              toggleUrgent(id);
-            });
-          }
-
-          const textEl = taskEl.querySelector('[data-role="text"]');
-          let lastTap = 0;
-          textEl.addEventListener('touchend', (e) => {
-            const now = Date.now();
-            if (now - lastTap < 320) {
-              e.preventDefault();
-              lastTap = 0;
-              startEdit(id);
-            } else {
-              lastTap = now;
-            }
-          });
-          textEl.addEventListener('dblclick', () => startEdit(id));
-
-          attachSwipe(taskEl, id);
-        });
-      }
-
-      function attachSwipe(taskEl, id) {
-        const MAX = 100;
-        const THRESHOLD = 80;
-        const DEAD_ZONE = 12;
-
-        let startX = 0, startY = 0, currentX = 0;
-        let dragging = false, moved = false, locked = false, cancelled = false;
-
-        taskEl.addEventListener('touchstart', (e) => {
-          if (editingId !== null || e.target.dataset.role) {
-            cancelled = true;
-            return;
-          }
-          cancelled = false;
-          startX = currentX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          dragging = true;
-          moved = false;
-          locked = false;
-          taskEl.style.transition = 'none';
-        }, { passive: true });
-
-        taskEl.addEventListener('touchmove', (e) => {
-          if (!dragging || cancelled) return;
-          currentX = e.touches[0].clientX;
-          const dx = startX - currentX;
-          const dy = Math.abs(e.touches[0].clientY - startY);
-
-          if (!locked && dy > Math.abs(dx) && dy > DEAD_ZONE) {
-            cancelled = true;
-            taskEl.style.transition = 'transform 0.2s';
-            taskEl.style.transform = 'translateX(0)';
-            return;
-          }
-
-          if (Math.abs(dx) > DEAD_ZONE) { moved = true; locked = true; }
-
-          if (moved && dx > 0) {
-            taskEl.style.transform = `translateX(-${Math.min(dx, MAX)}px)`;
-          }
-        }, { passive: true });
-
-        const end = () => {
-          if (!dragging) return;
-          dragging = false;
-          const dx = startX - currentX;
-
-          if (!cancelled && moved && dx > THRESHOLD) {
-            if (navigator.vibrate) navigator.vibrate(15);
-            taskEl.style.transition = 'transform 0.18s';
-            taskEl.style.transform = `translateX(-100%)`;
-            setTimeout(() => deleteTask(id), 160);
-          } else {
-            taskEl.style.transition = 'transform 0.2s';
-            taskEl.style.transform = 'translateX(0)';
-          }
-          moved = false;
-          locked = false;
-        };
-
-        taskEl.addEventListener('touchend', end);
-        taskEl.addEventListener('touchcancel', () => {
-          dragging = false; moved = false; cancelled = true;
-          taskEl.style.transition = 'transform 0.2s';
-          taskEl.style.transform = 'translateX(0)';
-        });
-      }
-
+  }
+
+  function load() {
+    let data = [];
+    try { data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { data = []; }
+    return data.map(normalize);
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); }
+    catch { showToast("⚠️ No se pudo guardar. Exporta un respaldo"); }
+  }
+
+  function addTask() {
+    const text = taskInput.value.trim();
+    if (!text) { taskInput.focus(); return; }
+    tasks.unshift({ id: Date.now(), text, completed: false, category: selectedCategory, urgent: isUrgent, createdAt: new Date().toISOString() });
+    taskInput.value = "";
+    isUrgent = false;
+    urgentToggle.classList.remove("active");
+    urgentToggle.setAttribute("aria-pressed", "false");
+    save(); render(); vib(10);
+    taskInput.focus();
+  }
+
+  function toggleTask(id) {
+    const t = tasks.find(t => t.id === id);
+    if (!t) return;
+    t.completed = !t.completed;
+    vib(t.completed ? 15 : 8);
+    save(); render();
+  }
+
+  function toggleUrgent(id) {
+    const t = tasks.find(t => t.id === id);
+    if (!t) return;
+    t.urgent = !t.urgent;
+    vib(8); save(); render();
+  }
+
+  function deleteTask(id) {
+    const index = tasks.findIndex(t => t.id === id);
+    if (index === -1) return;
+    const [removed] = tasks.splice(index, 1);
+    save(); render();
+    showUndoToast(removed, index);
+  }
+
+  function startEdit(id) {
+    if (editingId !== null) return;
+    const task = tasks.find(t => t.id === id);
+    const taskEl = document.querySelector(`[data-task-id="${id}"]`);
+    const textEl = taskEl && taskEl.querySelector('.task-text');
+    if (!task || !textEl) return;
+
+    editingId = id;
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'task-edit-input';
+    input.value = task.text;
+    textEl.replaceWith(input);
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+
+    let closed = false;
+    const finish = commit => {
+      if (closed) return;
+      closed = true;
+      const v = input.value.trim();
+      if (commit && v) { task.text = v; save(); }
+      editingId = null;
       render();
+    };
+    input.addEventListener('blur', () => finish(true));
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+      if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+    });
+  }
+
+  /* Toasts: un solo temporizador activo a la vez */
+  function hideToast() {
+    clearTimeout(undoTimer); clearTimeout(toastTimer);
+    toast.classList.remove('show');
+  }
+  function showUndoToast(deleted, index) {
+    clearTimeout(undoTimer); clearTimeout(toastTimer);
+    toast.innerHTML = `<span>Tarea eliminada</span><button id="undoBtn">Deshacer</button>`;
+    toast.classList.add('show');
+    $("undoBtn").addEventListener("click", () => {
+      tasks.splice(Math.min(index, tasks.length), 0, deleted);
+      save(); render(); hideToast();
+    });
+    undoTimer = setTimeout(hideToast, 4500);
+  }
+  function showToast(msg, duration = 3000) {
+    clearTimeout(undoTimer); clearTimeout(toastTimer);
+    toast.innerHTML = `<span>${msg}</span>`;
+    toast.classList.add('show');
+    toastTimer = setTimeout(hideToast, duration);
+  }
+
+  function showModal(title, message, onConfirm) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    overlay.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><h3>${title}</h3><p>${message}</p>
+      <div class="modal-buttons"><button class="modal-btn cancel">Cancelar</button><button class="modal-btn confirm">Confirmar</button></div></div>`;
+    document.body.appendChild(overlay);
+    const close = () => overlay.remove();
+    overlay.querySelector('.cancel').addEventListener('click', close);
+    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+    overlay.querySelector('.confirm').addEventListener('click', () => { close(); onConfirm(); });
+    overlay.querySelector('.confirm').focus();
+  }
+
+  function exportTasks() {
+    if (!tasks.length) return showToast("No hay tareas para exportar");
+    const data = { version: 2, exportDate: new Date().toISOString(), tasks };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pendientes-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    localStorage.setItem("ultimo_respaldo", new Date().toISOString());
+    updateBackupInfo();
+    showToast(`✓ ${tasks.length} tareas exportadas`);
+  }
+
+  function importTasks() {
+    showModal("Importar tareas", "Esto reemplazará todas tus tareas actuales. ¿Deseas continuar?", () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'application/json';
+      input.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!data.tasks || !Array.isArray(data.tasks)) throw new Error("Formato inválido");
+            tasks = data.tasks.map(normalize);
+            save(); render();
+            showToast(`✓ ${tasks.length} tareas importadas`);
+          } catch { showToast("❌ El archivo no es un respaldo válido"); }
+        };
+        reader.readAsText(file);
+      });
+      input.click();
+    });
+  }
+
+  function sendWhatsApp() {
+    if (!tasks.length) return showToast("No hay tareas para enviar");
+    const dateStr = new Date().toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+    const pending = tasks.filter(t => !t.completed);
+    const completed = tasks.filter(t => t.completed);
+    const urgent = pending.filter(t => t.urgent);
+    const nonUrgent = pending.filter(t => !t.urgent);
+
+    let msg = `📋 *MIS PENDIENTES*\n📅 ${dateStr}\n\n`;
+    if (urgent.length) {
+      msg += `🔴 *URGENTES (${urgent.length})*\n`;
+      urgent.forEach(t => { msg += `⭐ ${t.text} _(${CATEGORIES[t.category].name})_\n`; });
+      msg += `\n`;
     }
-  </script>
+    const byCat = {};
+    nonUrgent.forEach(t => (byCat[t.category] = byCat[t.category] || []).push(t));
+    for (const [k, list] of Object.entries(byCat)) {
+      const c = CATEGORIES[k];
+      msg += `${c.emoji} *${c.name.toUpperCase()} (${list.length})*\n`;
+      list.forEach(t => {
+        const age = daysOld(t.createdAt);
+        msg += `• ${t.text}${age >= 3 ? ` ⚠️${age}d` : ''}\n`;
+      });
+      msg += `\n`;
+    }
+    if (completed.length) {
+      msg += `✅ *COMPLETADAS (${completed.length})*\n`;
+      completed.slice(0, 10).forEach(t => { msg += `✓ ${t.text}\n`; });
+      if (completed.length > 10) msg += `_...y ${completed.length - 10} más_\n`;
+      msg += `\n`;
+    }
+    msg += `━━━━━━━━━━━━━━━\n📊 Total: ${tasks.length} | ✅ ${completed.length} | ⏳ ${pending.length}`;
+    if (urgent.length) msg += ` | 🔴 ${urgent.length} urgentes`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast("Abriendo WhatsApp…");
+  }
+
+  function updateBackupInfo() {
+    const last = localStorage.getItem("ultimo_respaldo");
+    backupInfo.classList.remove("warn");
+    if (!last) {
+      backupInfo.textContent = "Aún no has hecho un respaldo. Tus tareas viven solo en este dispositivo.";
+      backupInfo.classList.add("warn");
+      return;
+    }
+    const ms = Date.now() - new Date(last);
+    const mins = Math.floor(ms / 60000), hrs = Math.floor(ms / 3600000), days = Math.floor(ms / 86400000);
+    let ago;
+    if (mins < 1) ago = "hace un momento";
+    else if (mins < 60) ago = `hace ${mins} min`;
+    else if (hrs < 24) ago = `hace ${hrs} h`;
+    else ago = `hace ${days} día${days !== 1 ? 's' : ''}`;
+    backupInfo.textContent = `Último respaldo: ${ago}`;
+    if (days >= 7) { backupInfo.textContent += " · conviene respaldar"; backupInfo.classList.add("warn"); }
+  }
+
+  function daysOld(createdAt) {
+    return Math.floor((Date.now() - new Date(createdAt).getTime()) / 86400000);
+  }
+
+  function escapeHtml(text) {
+    const d = document.createElement("div");
+    d.textContent = text;
+    return d.innerHTML;
+  }
+
+  function sortTasks(arr) {
+    return [...arr].sort((a, b) => {
+      if (a.completed !== b.completed) return a.completed ? 1 : -1;
+      if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+      return b.id - a.id;
+    });
+  }
+
+  function render() {
+    let list = tasks;
+    if (currentFilter === "pending") list = tasks.filter(t => !t.completed);
+    else if (currentFilter === "completed") list = tasks.filter(t => t.completed);
+    else if (currentFilter === "urgent") list = tasks.filter(t => t.urgent && !t.completed);
+    list = sortTasks(list);
+
+    const done = tasks.filter(t => t.completed).length;
+    const pending = tasks.length - done;
+    const urgentN = tasks.filter(t => t.urgent && !t.completed).length;
+    const pct = tasks.length ? Math.round(done / tasks.length * 100) : 0;
+
+    $("summary").innerHTML = tasks.length
+      ? `<b>${pending}</b> pendiente${pending !== 1 ? 's' : ''}${urgentN ? ` · <b style="color:var(--urgent)">${urgentN}</b> urgente${urgentN !== 1 ? 's' : ''}` : ''}`
+      : "Nada por ahora";
+    $("pendingCount").textContent = `${done} de ${tasks.length} completadas`;
+    $("progressPercent").textContent = `${pct}%`;
+    $("ringFill").style.strokeDashoffset = 201.06 * (1 - pct / 100);
+    $("clearDone").style.visibility = done ? "visible" : "hidden";
+
+    if (!list.length) {
+      let msg = "Agrega tu primera tarea abajo", icon = "📋";
+      if (tasks.length) {
+        if (currentFilter === "completed") msg = "Aún no completas ninguna tarea";
+        else if (currentFilter === "pending") { msg = "¡Todo al día!"; icon = "🎉"; }
+        else if (currentFilter === "urgent") { msg = "No hay tareas urgentes"; icon = "⭐"; }
+      }
+      taskList.innerHTML = `<div class="empty"><div class="empty-icon">${icon}</div><div>${msg}</div></div>`;
+      return;
+    }
+
+    taskList.innerHTML = list.map(t => {
+      const age = daysOld(t.createdAt);
+      const old = age >= 3 && !t.completed && !t.urgent;
+      const c = CATEGORIES[t.category];
+      const cls = ['task', t.completed && 'completed', t.urgent && 'urgent-task', old && 'old-task'].filter(Boolean).join(' ');
+      return `
+        <div class="task-wrapper">
+          <div class="task-delete-bg">🗑️</div>
+          <div class="${cls}" data-task-id="${t.id}" style="--cat-color:${c.color}">
+            <input type="checkbox" ${t.completed ? "checked" : ""} data-role="check" aria-label="Marcar como completada" />
+            <div class="task-content">
+              <div class="task-text" data-role="text">${escapeHtml(t.text)}</div>
+              <div class="task-meta">
+                ${t.urgent ? `<span class="badge-urgent" data-role="urgent-toggle">⭐ Urgente</span>` : ''}
+                <span class="chip">${c.emoji} ${c.name}</span>
+                ${old ? `<span class="task-age">⚠️ hace ${age} días</span>` : ''}
+              </div>
+            </div>
+            <button class="task-del" data-role="del" aria-label="Eliminar tarea">✕</button>
+          </div>
+        </div>`;
+    }).join("");
+    bindTaskEvents();
+  }
+
+  function bindTaskEvents() {
+    document.querySelectorAll('.task').forEach(el => {
+      const id = Number(el.dataset.taskId);
+      el.querySelector('[data-role="check"]').addEventListener('change', () => toggleTask(id));
+      el.querySelector('[data-role="del"]').addEventListener('click', () => deleteTask(id));
+      const ub = el.querySelector('[data-role="urgent-toggle"]');
+      if (ub) ub.addEventListener('click', e => { e.stopPropagation(); toggleUrgent(id); });
+
+      const textEl = el.querySelector('[data-role="text"]');
+      let lastTap = 0;
+      textEl.addEventListener('touchend', e => {
+        const now = Date.now();
+        if (now - lastTap < 320) { e.preventDefault(); lastTap = 0; startEdit(id); }
+        else lastTap = now;
+      });
+      textEl.addEventListener('dblclick', () => startEdit(id));
+      attachSwipe(el, id);
+    });
+  }
+
+  function attachSwipe(el, id) {
+    const MAX = 100, THRESHOLD = 80, DEAD = 12;
+    let sx = 0, sy = 0, cx = 0, dragging = false, moved = false, cancelled = false;
+
+    el.addEventListener('touchstart', e => {
+      if (editingId !== null || e.target.dataset.role) { cancelled = true; return; }
+      cancelled = false; moved = false; dragging = true;
+      sx = cx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      el.style.transition = 'none';
+    }, { passive: true });
+
+    el.addEventListener('touchmove', e => {
+      if (!dragging || cancelled) return;
+      cx = e.touches[0].clientX;
+      const dx = sx - cx, dy = Math.abs(e.touches[0].clientY - sy);
+      if (!moved && dy > Math.abs(dx) && dy > DEAD) {
+        cancelled = true;
+        el.style.transition = 'transform .2s'; el.style.transform = 'translateX(0)';
+        return;
+      }
+      if (Math.abs(dx) > DEAD) moved = true;
+      if (moved && dx > 0) el.style.transform = `translateX(-${Math.min(dx, MAX)}px)`;
+    }, { passive: true });
+
+    el.addEventListener('touchend', () => {
+      if (!dragging) return;
+      dragging = false;
+      const dx = sx - cx;
+      el.style.transition = 'transform .2s';
+      if (!cancelled && moved && dx > THRESHOLD) {
+        vib(15);
+        el.style.transform = 'translateX(-100%)';
+        setTimeout(() => deleteTask(id), 160);
+      } else el.style.transform = 'translateX(0)';
+      moved = false;
+    });
+    el.addEventListener('touchcancel', () => {
+      dragging = false; moved = false; cancelled = true;
+      el.style.transition = 'transform .2s'; el.style.transform = 'translateX(0)';
+    });
+  }
+
+  render();
+}
+</script>
 </body>
 </html>
